@@ -1466,6 +1466,17 @@ window.addEventListener('message',async event=>{
     },{once:true});
     mount(currentPage);
   }
+  function comparableState(text){
+    // 原版会在每个新浏览器首次打开时写不同的初始观测时刻。
+    // 只忽略这条自动生成的元数据，保留后来导出、回灌及编辑记录。
+    const state=JSON.parse(text),name='alan-growth-sync-meta-v1';
+    if(state[name]){
+      const meta=JSON.parse(state[name]);
+      const initial=['hash','lastImaHash','lastImaAt','lastImaNote'];
+      if(meta.lastImaNote==='初始底座已回灌'&&meta.hash===meta.lastImaHash&&Object.keys(meta).every(k=>initial.includes(k)))delete state[name];
+    }
+    return JSON.stringify(Object.keys(state).sort().map(k=>[k,state[k]]));
+  }
   async function tick(epoch){
     const status=await (await bridge('status')).json();
     if(epoch!==liveEpoch||!active||netBusy)return;
@@ -1476,9 +1487,9 @@ window.addEventListener('message',async event=>{
       const remoteState=await unseal(JSON.parse(decode.decode(bytes))),remoteText=JSON.stringify(remoteState);
       if(epoch!==liveEpoch||!active)return;
       if(current!==JSON.stringify(values))return;
-      if(remoteText===current){sentState=current;}
+      if(comparableState(remoteText)===comparableState(current)){sentState=current;}
       else if(status.snapshot!==liveSha){
-        if(current!==bundledState && (!sentState||sentState!==current)){
+        if(comparableState(current)!==comparableState(bundledState) && (!sentState||sentState!==current)){
           conflictSha=status.snapshot;blocked=true;reportLive('同步已暂停 · 两端均有改动');
           $('liveConflict').hidden=false;return;
         }
@@ -1531,7 +1542,8 @@ window.addEventListener('message',async event=>{
     if(keepBrowser){
       const current=await (await bridge('status')).json();
       if(current.snapshot!==conflictSha){reportLive('本机同步库又有更新，请重新核对');blocked=false;pollLive();return;}
-      liveSha=conflictSha;sentState='';attempted=true;
+      const backup=await unseal(await (await bridge('snapshot')).json());
+      downloadPackage(backup);liveSha=conflictSha;sentState='';attempted=true;
     }else{sentState=JSON.stringify(values);liveSha='';}
     blocked=false;$('liveConflict').hidden=true;pollLive();
   }
