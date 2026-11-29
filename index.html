@@ -1,0 +1,194 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>亮宏 · 个人成长工作台</title>
+<style>
+:root{--ink:#263c33;--sage:#435a47;--paper:#f5f2e9;--rule:#c9cdbe;--card:#fffdf5;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,a.label,summary{cursor:pointer}button,input{font:inherit}button,a.label{border:1px solid var(--rule);border-radius:9px;background:var(--card);padding:8px 14px;color:var(--ink);text-decoration:none}button:hover,a:hover{border-color:var(--sage)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #347d8d;outline-offset:3px}main{max-width:1050px;margin:auto;padding:clamp(22px,6vw,70px) 22px}header{border-top:5px solid var(--sage);padding:clamp(28px,6vw,64px) 0 28px;border-bottom:1px solid var(--rule)}h1{font:600 clamp(32px,5vw,60px)/1.2 Georgia,"Songti SC",serif;margin:0}.title{font-weight:650}.intro{color:#536554;max-width:42em;margin:15px 0 24px}.primary{background:var(--sage);color:white;border-color:var(--sage)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr));gap:12px;margin-top:25px}.grid details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:16px}.grid summary{font-weight:600}.grid p{margin:9px 0 0;color:#526257}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:7px 12px;border-bottom:1px solid var(--rule)}.bar button{padding:3px 9px;font-size:14px}.bar .title{margin-right:auto}#session{height:100dvh;display:flex;flex-direction:column}iframe{width:100%;flex:1;border:0;min-height:0;background:white}dialog{max-width:min(560px,95vw);border:1px solid var(--rule);border-radius:15px;color:var(--ink);background:var(--card);padding:22px}dialog::backdrop{background:#15271f66}h2{margin:0 0 12px;font-size:22px}dialog p{margin:10px 0;color:#526257}dialog input[type=password]{width:100%;padding:8px}dialog section{margin:16px 0;border-top:1px solid var(--rule);padding-top:12px}.status{font-size:.9rem;color:#516251}.error{color:#a23b27}#notice:empty{display:none}[hidden]{display:none!important}
+</style></head><body>
+<main id="entry"><header><h1>亮宏 · 个人成长工作台</h1><p class="intro">在这里安排日程、记录生活、回看项目和成长经历。公开页面展示功能，个人记录在打开自己的工作台文件后载入。</p><button class="primary" id="unlock">打开我的工作台</button> <span class="status">选择本人持有的 .alan 文件</span><p role="status" class="error" id="err"></p><input hidden id="file" type="file" accept=".alan,application/json"></header>
+<div class="grid" aria-label="工作台功能">
+<details><summary>日程 · 任务</summary><p>日历、待办、学业与年度规划。</p></details><details><summary>账单 · 习惯</summary><p>分币种账目、还款与习惯打卡。</p></details><details><summary>生活 · 热爱</summary><p>美食、旅行、航班轨迹与出行计划。</p></details><details><summary>复盘 · 日记</summary><p>每日总结、随手记与复盘归档。</p></details><details><summary>项目 · 推进</summary><p>项目看板、任务、里程碑与备注。</p></details><details><summary>学生工作</summary><p>活动、负责人、筹备节点与计划书。</p></details><details><summary>职业发展</summary><p>岗位机会、投递台账与面试准备。</p></details><details><summary>个人发展</summary><p>成长时间轴、经历与能力记录。</p></details></div></main>
+<div id="session" hidden><div class="bar"><span class="title">亮宏工作台</span><span class="status" id="saveState" role="status"></span><button id="home">首页</button><button id="jobs">岗位台</button><button id="manage">数据与同步</button><button id="lock">锁定</button></div><iframe id="app" title="个人成长工作台" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+<dialog id="manager"><h2>数据与同步</h2><p>修改会加密保存在当前浏览器。把最新工作台文件带到另一台设备，即可接着使用。</p><button id="portable">下载最新工作台文件</button> <button id="patch">导入 GPT 变更单</button><input hidden id="patchFile" type="file" accept=".json"><section><strong>同步到自己的私有 GitHub 仓库</strong><p>可选。输入仅限私有工作台仓库、具有 Contents 读写权限的细粒度令牌。令牌仅在本次打开期间使用。</p><input id="token" type="password" autocomplete="off" placeholder="GitHub 细粒度令牌" aria-label="GitHub 细粒度令牌"><p><button id="pull">读取云端版本</button> <button id="push">保存至私有仓库</button></p></section><p id="notice" role="status"></p><button id="close">关闭</button></dialog><script>(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const dbKey = 'lianghong_workbench_v2', growthKey = 'alan-growth-workbench-v1';
+  const repoUrl = 'https://api.github.com/repos/lianghong118/alan-life-workbench';
+  const stateUrl = repoUrl + '/contents/independent/records.enc.json';
+  const expected = 'b62e2ca650d238b53a7a1da8a3c5e72ec2f6654aa17f6f5f1ded09cc08d190a5';
+  const utf = new TextEncoder(), decode = new TextDecoder();
+  let owner, pages, key, bucket, values, cloudBase = null, tag, active = false;
+  let revision = 0, queue = Promise.resolve(), pending = 0, failure = false, generation = 0;
+  let idb, currentPage = 'home', netBusy = false;
+  const b64 = bytes => {
+    let s = ''; for(let i=0;i<bytes.length;i+=16384) s += String.fromCharCode(...bytes.subarray(i,i+16384));
+    return btoa(s);
+  };
+  const un64 = s => Uint8Array.from(atob(s), c=>c.charCodeAt(0));
+  const hash = async bytes => [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('');
+  function validRecords(data) {
+    if (!data || !Array.isArray(data.todos) || !Array.isArray(data.events) || !Array.isArray(data.courses) || !data.settings || typeof data.settings!=='object') throw Error('文件缺少工作台数据。');
+    return data;
+  }
+  function checkState(s) {
+    if (!s || typeof s!=='object' || Array.isArray(s) || !Object.values(s).every(v=>typeof v==='string')) throw Error('存储格式无效。');
+    validRecords(JSON.parse(s[dbKey]));
+    if(s[growthKey]) JSON.parse(s[growthKey]);
+    return Object.assign(Object.create(null),s);
+  }
+  async function seal(state) {
+    const iv=crypto.getRandomValues(new Uint8Array(12));
+    const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:utf.encode(bucket)},key,utf.encode(JSON.stringify(state)));
+    return {v:1,iv:b64(iv),data:b64(new Uint8Array(cipher))};
+  }
+  async function unseal(packet) {
+    if(packet.v!==1) throw Error('不支持此备份版本。');
+    const bytes=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(packet.iv),additionalData:utf.encode(bucket)},key,un64(packet.data));
+    return checkState(JSON.parse(decode.decode(bytes)));
+  }
+  function database() {
+    if(!idb) idb=new Promise((resolve,reject)=>{
+      const req=indexedDB.open('alan-private-workbench-v1',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('vault');
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });return idb;
+  }
+  async function localRead() {
+    const db=await database();
+    return new Promise((res,rej)=>{const req=db.transaction('vault').objectStore('vault').get(bucket);req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error);});
+  }
+  async function localSave(packet) {
+    const db=await database();
+    await new Promise((res,rej)=>{
+      const tx=db.transaction('vault','readwrite'), store=tx.objectStore('vault'), get=store.get(bucket);
+      let conflict=false;
+      get.onsuccess=()=>{if((get.result?.revision||0)!==revision){conflict=true;tx.abort();return;}
+        store.put({revision:revision+1,packet,cloudBase},bucket);};
+      tx.oncomplete=()=>{revision++;res();};
+      tx.onabort=tx.onerror=()=>rej(Error(conflict?'另一标签页已保存更新。请先下载本标签页副本，然后重新打开。':'本机保存失败，请下载工作台文件。'));
+    });
+  }
+  function save() {
+    const snapshot={...values}, session=generation;
+    pending++;$('saveState').textContent='正在加密保存…';
+    queue=queue.then(async()=>{
+      if(session!==generation) return;
+      try { await localSave(await seal(snapshot)); failure=false; }
+      catch(e){failure=true;$('saveState').textContent=e.message;}
+    }).finally(()=>{pending--;if(active&&!pending&&!failure)$('saveState').textContent='本机已加密保存';});
+    return queue;
+  }
+  const memory = {
+    getItem(k){return Object.hasOwn(values,k)?values[k]:null;},
+    setItem(k,v){v=String(v);if(values[k]!==v){values[k]=v;save();}},
+    removeItem(k){if(Object.hasOwn(values,k)){delete values[k];save();}},
+    key(i){return Object.keys(values)[i]||null;},get length(){return Object.keys(values).length;}
+  };
+  function mount(page) {
+    if(!active||!Object.hasOwn(pages,page))return;
+    currentPage=page;$('app').srcdoc=pages[page];
+  }
+  window.alanPage=mount;
+  window.alanManage=()=>{if(active&&!$('manager').open)$('manager').showModal();};
+  async function unlock(file) {
+    if(active)return;
+    const pkg=JSON.parse(await file.text());
+    if(pkg.format!=='alan.workspace.1'||typeof pkg.runtime!=='string'||await hash(utf.encode(pkg.runtime))!==expected)throw Error('文件与此版工作台不匹配，请选择配套的 .alan 文件。');
+    validRecords(pkg.records);
+    const raw=un64(pkg.key);if(raw.length!==32)throw Error('密钥格式不正确。');
+    key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+    bucket=await hash(raw);owner=pkg;pages=JSON.parse(pkg.runtime);
+    const db={...pkg.records},growth=db.__growth;delete db.__growth;
+    const bundled=pkg.storage?checkState(pkg.storage):checkState({[dbKey]:JSON.stringify(db),...(growth?{[growthKey]:JSON.stringify(growth)}:{})});
+    const old=await localRead();
+    const cached=old?await unseal(old.packet):null;
+    // A portable export carries a precise baseline; a stale file never replaces an existing browser vault automatically.
+    values=cached||bundled;
+    revision=old?.revision||0;cloudBase=old?old.cloudBase:(pkg.cloudBase||null);
+    if(cached&&pkg.portable&&JSON.stringify(cached)!==JSON.stringify(bundled)){
+      if(confirm('设备已有另一份记录。是否使用所选文件替换本机版本？取消将继续使用本机版本。')){
+        downloadPackage(cached);values=bundled;cloudBase=pkg.cloudBase||null;
+      }
+    }
+    generation++;active=true;failure=false;
+    window.alanStorage=memory;$('entry').hidden=true;$('session').hidden=false;
+    $('saveState').textContent='本机已解锁';mount('home');await save();
+  }
+  function downloadPackage(state=values) {
+    const records=JSON.parse(state[dbKey]);if(state[growthKey])records.__growth=JSON.parse(state[growthKey]);
+    const output={...owner,records,storage:state,portable:true,cloudBase,exported:new Date().toISOString()};
+    const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(output)],{type:'application/octet-stream'}));
+    a.href=url;a.download='亮宏工作台_'+new Date().toISOString().replace(/[:.]/g,'-')+'.alan';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }
+  async function lock() {
+    if(netBusy)return;
+    $('app').srcdoc='';await queue;
+    if(failure)downloadPackage();
+    generation++;active=false;values=pages=owner=key=bucket=null;window.alanStorage=null;cloudBase=null;revision=0;
+    $('token').value='';$('file').value='';$('notice').textContent='';$('manager').close();$('session').hidden=true;$('entry').hidden=false;
+  }
+  async function api(url,token,options={}) {
+    const response=await fetch(url,{...options,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
+      headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json',...(options.headers||{})}});
+    return response;
+  }
+  async function remote(mode) {
+    if(netBusy)return;netBusy=true;
+    try{
+      const token=$('token').value.trim();if(!token)throw Error('请先填写仅限本仓库的细粒度令牌。');
+      const info=await api(repoUrl,token);if(!info.ok||(await info.json()).private!==true)throw Error('未确认目标仓库为私有或没有访问权限。');
+      await queue;if(failure)throw Error('请先解决本机保存冲突。');
+      const response=await api(stateUrl,token);if(!response.ok&&response.status!==404)throw Error('读取失败，HTTP '+response.status);
+      let sha=null,packet=null;
+      if(response.ok){
+        const entry=await response.json();sha=entry.sha;
+        if(entry.content)packet=JSON.parse(decode.decode(un64(entry.content.replace(/\s/g,''))));
+        else {const raw=await api(repoUrl+'/git/blobs/'+sha,token);if(!raw.ok)throw Error('读取较大备份失败。');const blob=await raw.json();packet=JSON.parse(decode.decode(un64(blob.content.replace(/\s/g,''))));}
+      }
+      if(mode==='pull'){
+        if(!packet)throw Error('私有仓库还没有同步版，可先保存当前版本。');
+        if(sha===cloudBase){$('notice').textContent='云端没有新版本。';return;}
+        const selected=await unseal(packet);
+        const cloudDb=JSON.parse(selected[dbKey]),localDb=JSON.parse(values[dbKey]);
+        if(!Object.hasOwn(cloudDb,'ammoState') && Object.hasOwn(localDb,'ammoState')){cloudDb.ammoState=localDb.ammoState;selected[dbKey]=JSON.stringify(cloudDb);}
+        if(!confirm('读取云端版本会替换本机记录。继续前会下载当前副本。'))return;
+        downloadPackage();values=selected;cloudBase=sha;await save();mount('home');$('notice').textContent='已读取并核验私有仓库版本。';return;
+      }
+      if(sha!==cloudBase)throw Error('云端已更新，请先读取并比较版本；本机记录已保留。');
+      const stateForCloud={...values};
+      // 面试弹药沿用原版的本人授权开关，未授权时只留在本机。
+      const business=JSON.parse(stateForCloud[dbKey]);if(business.settings?.ammoSync!==true)delete business.ammoState;
+      stateForCloud[dbKey]=JSON.stringify(business);
+      const sealed=await seal(stateForCloud);
+      const saved=await api(stateUrl,token,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:'Sync encrypted workbench records',content:b64(utf.encode(JSON.stringify(sealed))),...(sha?{sha}:{})})});
+      if(!saved.ok)throw Error('保存未完成，HTTP '+saved.status+'。本机数据已保留。');
+      cloudBase=(await saved.json()).content.sha;await save();$('notice').textContent='加密版本已保存到私有仓库。';
+    }catch(e){$('notice').textContent=e.message;}finally{netBusy=false;$('token').value='';}
+  }
+  async function patch(file) {
+    const p=JSON.parse(await file.text()),db=JSON.parse(values[dbKey]);
+    if(p.format!=='alan.patch.1'||!Array.isArray(p.events)||!p.events.length)throw Error('请选择有效的 GPT 变更单。');
+    const allowed=new Set(['todos','events','expenses','repayments','courses','courseItems','habits','habitLogs','fitness','shopping','media','memos','notes','diary','orgEvents','facts','dailySummaries','englishLogs','meals','trips','outings','flights','projects']);
+    const used=new Set(JSON.parse(values['alan-applied-patches']||'[]')), changes=[];
+    for(const ev of p.events){
+      if(typeof ev.id!=='string'||!ev.id||!allowed.has(ev.module)||!ev.item||typeof ev.item.id!=='string'||!ev.item.id||!Array.isArray(db[ev.module]))throw Error('变更模块或编号无效。');
+      if(used.has(ev.id))continue;
+      if(!['add','update','delete'].includes(ev.action))throw Error('不支持该动作。');
+      const list=db[ev.module], idx=list.findIndex(x=>String(x.id)===ev.item.id);
+      if(ev.action==='add'){if(idx>=0)throw Error('新增编号已存在。');list.push(ev.item);}
+      else{
+        if(idx<0||!ev.before||JSON.stringify(list[idx])!==JSON.stringify(ev.before))throw Error('记录已更改，请重新生成变更单。');
+        if(ev.action==='delete'){list.splice(idx,1);if(ev.module==='flights'){db.settings.flightDeleted=[...new Set([...(db.settings.flightDeleted||[]),ev.item.id])];}}
+        else list[idx]={...list[idx],...ev.item};
+      }
+      used.add(ev.id);changes.push(ev);
+    }
+    if(!changes.length){$('notice').textContent='这些变更已应用。';return;}
+    if(!confirm('请核对准备写入的完整字段：\n'+JSON.stringify(changes,null,2)))return;
+    values[dbKey]=JSON.stringify(db);values['alan-applied-patches']=JSON.stringify([...used]);await save();mount('home');$('notice').textContent='已应用 '+changes.length+' 条变更。';
+  }
+  $('unlock').onclick=()=>$('file').click();
+  $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{await unlock(f);$('err').textContent='';}catch(e){$('err').textContent=e.message;$('file').value='';}};
+  $('home').onclick=()=>mount('home');$('jobs').onclick=()=>mount('jobs');$('manage').onclick=window.alanManage;$('lock').onclick=lock;
+  $('close').onclick=()=>$('manager').close();$('portable').onclick=()=>downloadPackage();$('push').onclick=()=>remote('push');$('pull').onclick=()=>remote('pull');
+  $('patch').onclick=()=>$('patchFile').click();$('patchFile').onchange=async()=>{try{if($('patchFile').files[0])await patch($('patchFile').files[0]);}catch(e){$('notice').textContent=e.message;}finally{$('patchFile').value='';}};
+  window.addEventListener('beforeunload',e=>{if(pending||failure||netBusy){e.preventDefault();e.returnValue='';}});
+})();
+</script></body></html>
