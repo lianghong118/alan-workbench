@@ -1,4 +1,11 @@
-<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>亮宏 · 个人成长工作台</title><style>
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>亮宏 · 个人成长工作台</title>
+  <style>
   :root{
     --bg:#f6f1e6; --card:#fffdf7; --text:#4c463a; --muted:#9a9180;
     --blue:#4e97cf; --blue-soft:#e4f0fa; --border:#eadfca; --border-soft:#f3ecdd;
@@ -1142,9 +1149,389 @@ input,textarea,select{border-radius:9px}
 .ot-toggle.on{background:#435a47;border-color:#435a47;color:#fff}
 .org-owner-task.done .ot-toggle{background:#e9eee7;border-color:#d7e0d3;color:#5f7561}
 
+</style>
+  <style id="station-style">/* 独立入口及解锁后的工作区共用原站插画与纸色。 */
+:root {
+  --muted: #6c746e;
+  --route: #2d688b;
+  --shadow: 0 2px 3px #303c3505, 0 7px 24px #303c350a;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; }
+body::after { background: #f6f3ebed; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible, [role=button]:focus-visible { outline: 3px solid #3783ac; outline-offset: 2px; }
+button:disabled { cursor: default; }
+[hidden] { display: none !important; }
+.shell { display: block; }
+#entry { display: flex; min-height: 100svh; }
+.sidebar { width: 202px; padding: 22px 13px 14px; overflow-y: auto; border-right: var(--ink); background: #fffdf8f2; }
+.logo { display: grid; grid-template-columns: 42px auto; align-items: center; gap: 2px 10px; padding: 5px 6px 26px; }
+.logo h1 { font-size: 15px; align-self: end; }
+.logo p { align-self: start; margin-top: 0; letter-spacing: .1em; }
+.logo .mark { width: 42px; height: 42px; margin: 0; border-radius: 13px; grid-row: span 2; border: 1px solid #e3d5bb; box-shadow: var(--shadow); }
+.guest-mark { display: grid; place-items: center; background: #f8f1e1 !important; color: #805e40; }
+.guest-mark svg { width: 24px; height: 24px; }
+#nav button { border-radius: 10px; font-size: 14px; min-height: 42px; margin-bottom: 4px; }
+#nav button.active { background: var(--oil-sage); box-shadow: 0 3px 6px #31473813; color:#fff; }
+.sidebar .foot { padding: 12px 7px 0; }
+.sidebar .foot button { min-height: 30px; color: #626c63; }
+.guest-foot { font-size: 12px; }
+.sidebar .foot #ai-fab { position: static; width: auto; height: auto; box-shadow: none; font-size: 12px; border: 0; background: transparent; color: #456858; border-radius: 8px; }
+.sidebar .foot #ai-fab:hover { background: var(--border-soft); }
+.sidebar .foot #ai-fab svg { width: 16px; height: 16px; }
+.main { padding: 26px clamp(20px, 3vw, 46px) 50px; max-width: 1320px; margin: 0 auto; }
+.page-head p { color: #606d64; line-height: 1.55; }
+.page-head h2 { color: var(--oil-ink); }
+.page.active { animation-duration: .2s; }
+.hub-tabs { gap: 6px; margin-bottom: 18px; }
+.hub-tabs button, .org-tabs button { padding: 8px 14px; }
+.chip { color: #536057; box-shadow: none; }
+.chip.on { box-shadow: none; background: var(--oil-sage); border-color: var(--oil-sage); }
+.btn:not(.ghost) { border: 0; }
+.btn, .btn.ghost { box-shadow: none; }
+.btn.ghost { border: 1px solid var(--border); }
+.stat .num { font-size: clamp(18px, 2vw, 25px); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.stat .label { line-height: 1.5; }
+.pill.teal { color: #216b66; }
+.pill.red { color: #a1453c; }
+.pill.orange { color: #995a1f; }
+.pill.green { color: #3a7043; }
+.pill.blue { color: #285e7d; }
+.pill.gray { color: #656052; }
+.pill.purple { color: #665281; }
 
-body{display:block}#entry{display:flex;min-height:100svh}.guest-mark{display:grid;place-items:center;background:#faf4e7!important;color:#836c49}.guest-mark svg{width:28px;height:28px}.guest-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.board-top{background:var(--board-accent,#77593f)}.private-line{font-size:14px;line-height:1.65;color:#657068;margin:12px 0 18px}.board-left .b-sec{min-height:95px}.board-right{min-width:0}.guest-paper{min-height:130px;background:repeating-linear-gradient(transparent 0 29px,#eee8d9 29px 30px);margin:12px 0 0}.guest-foot{line-height:1.6;color:#647164;font-size:13px}.btn{border:0}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;padding:6px 12px;background:#faf8f1;border-bottom:1px solid var(--border);font-size:13px}.bar button,dialog button{background:#fffdf8;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer}.bar .title{font-weight:700;margin-right:auto}#session{height:100dvh;display:flex;flex-direction:column}#app{width:100%;flex:1;border:0;min-height:0}dialog{position:fixed;inset:0;margin:auto;max-width:min(550px,94vw);max-height:85svh;overflow:auto;padding:22px;border-radius:15px;border:1px solid var(--border);color:var(--text);background:var(--card)}dialog::backdrop{background:#17251c66}dialog p,dialog section{margin:13px 0}.error{color:#96372d;line-height:1.5}#err:empty{display:none}[hidden]{display:none!important}button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}#entry .board-body{min-height:375px}.today-open{white-space:nowrap}#liveState{max-width:100%;color:#435a47}.guest-head h2{font-size:clamp(22px,3.4vw,34px)}@media(max-width:660px){#entry .main{padding:16px 10px}#entry .guest-head{align-items:flex-start;flex-wrap:wrap}#entry .board-body{grid-template-columns:minmax(0,1fr)}.bar .title{display:none}}@media(max-width:480px){#entry .sidebar{width:50px;padding-inline:4px}#entry .board-top{padding:11px}.board-top .bt{font-size:14px}}
-</style></head><body><div id="entry"><aside class="sidebar"><div class="logo"><div class="mark guest-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="2.5"/><path d="M8 21l1.5-5M16 21l-1.5-5M2.5 13h19M8.5 6.5h7"/></svg></div><h1>亮宏 · 工作台</h1><p>lh·Daily</p></div><nav id="nav">
+/* 站台横幅 */
+#guest-home > .page-head, #page-home > .page-head {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  position: relative; isolation: isolate; min-height: 148px; margin: 0;
+  padding: 22px 30px; border-radius: 20px 20px 0 0;
+  background: linear-gradient(95deg, #fff9ecf7, #fff9ece0 23%, transparent 68%), var(--station-art) center 45% / cover;
+  box-shadow: inset 0 0 0 1px #303c3510;
+}
+#greet, #guest-greet { font-size: clamp(25px, 2.3vw, 34px); font-weight: 750; letter-spacing: -.025em; }
+#greet-date, #guest-date { margin-top: 4px; color: #4b6158; font-size: 14px; font-weight: 500; }
+.quick-actions { display: flex; gap: 8px; margin-top: 15px; }
+.quick-actions button {
+  font-size: 12px; font-weight: 600; color: #345348; background: #fffef8ed; padding: 7px 13px;
+  border: 1px solid #cdd5c8; border-radius: 9px; box-shadow: 0 1px 3px #3a52380a;
+}
+.quick-actions button:hover { background: var(--oil-sage); color: white; }
+#week-review { color: white; background: var(--oil-sage); border-color: var(--oil-sage); }
+#week-review:hover { background: var(--oil-ink); }
+.board-top {
+  background: var(--board-accent, #326d88); background-image: linear-gradient(90deg, #10364050, #1b333c1a);
+  padding: 12px 24px; border-radius: 0 0 14px 14px; box-shadow: none; gap: 16px;
+}
+.board-top .bt { font-size: 14px; flex-shrink: 0; letter-spacing: .03em; }
+#board-date { background: transparent; color: white; border: 0; font-size: 13px; font-weight: 550; text-align: right;
+  white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-variant-numeric: tabular-nums; }
+#board-date:hover { text-decoration: underline; }
+.board-body { grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: 18px; padding-top: 18px; }
+.board-left { padding: 0 21px 12px; }
+.board-right { gap: 16px; }
+.board-left, .mid-goal-card, .board-memo, .card { box-shadow: var(--shadow); }
+.b-sec { padding-top: 17px; }
+.b-sec + .b-sec { border-top: 1px solid var(--border); margin-top: 12px; }
+.desk-section { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin-bottom: 9px; }
+.b-label { color: var(--oil-ink); font-size: 13px; letter-spacing: .025em; font-weight: 650; }
+button.b-label, .text-action, .desk-empty { border: 0; background: none; }
+.desk-section .b-label { font-size: 15px; letter-spacing: 0; margin: 0; }
+.b-label i { height: 13px; width: 4px; border-radius: 6px; }
+.text-action, .desk-empty { color: var(--route); font-size: 12px; font-weight: 550; padding: 4px 1px; }
+.text-action:hover, .desk-empty:hover, button.b-label:hover { text-decoration: underline; text-underline-offset: 4px; }
+.desk-detail, .mg-save, .note-save { color: var(--muted); font-size: 11px; letter-spacing: normal; font-weight: 400; }
+.desk-empty { display: block; margin: 14px auto; }
+#week-strip { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 6px; margin: 13px 0 8px; }
+#week-strip button { border: 1px solid transparent; border-radius: 12px; background: #f4f2ea; padding: 7px 1px 6px;
+  color: #616e65; font-size: 11.5px; line-height: 1.25; }
+#week-strip b { display: block; margin: 2px 0 5px; font-size: 18px; font-weight: 630; font-variant-numeric: tabular-nums; }
+#week-strip span { display: flex; gap: 3px; height: 4px; justify-content: center; }
+#week-strip i { width: 4px; height: 4px; border-radius: 50%; background: #709181; }
+#week-strip button:hover { border-color: var(--oil-sage); }
+#week-strip [aria-pressed=true] { background: var(--oil-sage); color: white; }
+#week-strip [aria-pressed=true] i { background: #ffe1a8; }
+.segment { display: inline-flex; align-items: center; padding: 3px; background: #efeee6; border-radius: 10px; gap: 2px; }
+.segment button { font-size: 12px; padding: 5px 10px; border-radius: 7px; border: none; background: transparent; color: #5b675f; white-space: nowrap; }
+.segment [aria-pressed=true] { color: var(--oil-sage); font-weight: 650; background: var(--card); box-shadow: 0 1px 4px #28382b18; }
+.segment button:hover { color: #163a28; }
+button.b-row, .open-task { background: transparent; text-align: left; border: 0; width: 100%; }
+button.b-row:not(:last-child) { border-bottom: 1px dashed var(--oil-line); }
+.b-row, .open-task { gap: 12px; min-width: 0; }
+.open-task { display: flex; align-items: center; flex: 1; }
+.b-row { padding: 10px 3px; }
+.b-row .b-time { width: 64px; font-size: 12.5px; }
+.b-row.ev-row .b-time { width: 100px; }
+.b-row .b-main, .b-row .b-title, .b-row .b-sub, .b-row .ev-note { display: block; }
+.b-row .ev-name, .b-row .b-title { font-size: 14px; font-weight: 560; white-space: normal; overflow-wrap: anywhere; }
+.b-row .b-sub, .b-row .ev-note, .b-row .b-time small { font-size: 11.5px; line-height: 1.45; margin-top: 3px; overflow-wrap: anywhere; }
+.b-row .b-time .late { color: #ad4939; }
+.b-row .pill { max-width: 26%; white-space: normal; overflow-wrap: anywhere; }
+.b-row.on-route { background: #eaf3f6; padding: 10px 9px; }
+.b-row.on-route .b-time, .b-row.on-route .ev-name { color: #215a78; }
+.b-row.on-route .pill { background: var(--route); color: white; }
+.open-task:hover .b-title, #board-due button:hover .b-title { color: var(--route); text-decoration: underline; }
+.b-row > .cb { width: 21px; height: 21px; color: transparent; }
+#board-todos .empty, #board-due .empty { padding: 15px 0; }
+.more-tasks { margin: 5px 0 0; }
+.board-foot { margin-top: 14px; background: transparent; padding: 0; border: 0; }
+.bf { padding: 8px 14px; font-size: 12px; flex-wrap: wrap; }
+.mid-goal-card, .board-memo { padding: 15px 18px; }
+#mid-goals { font-size: 14px; line-height: 1.55; padding: 7px 10px; }
+#find-note { margin-left: 6px; letter-spacing: 0; }
+#note-card .b-label { margin-bottom: 11px; }
+#note-card .nt { height: 28px; min-width: 27px; font-size: 12px; }
+.note-tools { margin-bottom: 10px; }
+.note-paper-wrap { background: #fffefa; }
+.note-meta { font-size: 11px; }
+.note-paper { font-size: 14px; }
+.note-focused .main { z-index: 128; }
+.note-focused .board-memo.zen { min-height: 0; }
+.found-record { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 9px; }
+.cal { position: relative; }
+.cal-head { will-change: transform; }
+.month-nav, .week-nav { flex-wrap: wrap; }
+.ledger-picker { margin-left: auto; }
+.ledger-charts { display: grid; gap: 15px; min-width: 0; }
+#exp-stats button.stat { text-align: left; }
+#exp-stats button.stat > span { display: block; }
+#exp-pie .vz-wrap { justify-content: center; }
+#exp-trend .tbar { min-width: 0; }
+
+/* 未解锁的站台 */
+#guest-home { max-width: 1090px; margin: clamp(12px, 6vh, 84px) auto; }
+#guest-home > .page-head { min-height: clamp(230px, 34vh, 360px); padding: clamp(24px, 4vw, 54px); }
+#guest-greet { font-size: clamp(28px, 3vw, 42px); }
+#guest-date { font-size: 15px; margin-top: 10px; }
+.guest-ticket { display: grid; grid-template-columns: 1.12fr 1fr; margin-top: 18px; background: var(--card);
+  box-shadow: var(--shadow); border: var(--ink); border-radius: 18px; }
+.guest-ticket.dragging { outline: 3px dashed var(--blue); outline-offset: 4px; }
+.guest-gate, .guest-links { padding: clamp(22px, 3vw, 42px); }
+.guest-gate { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+.guest-gate h3 { font-size: 22px; color: var(--oil-ink); }
+.guest-gate p, .private-line { font-size: 14px; line-height: 1.6; color: #627067; margin: 10px 0 22px; }
+.guest-gate p.guest-help { font-size: 12px; margin: 12px 0 0; }
+#unlock { background: var(--oil-sage); padding: 13px 23px; font-size: 15px; border-radius: 11px; }
+.guest-links { border-left: 1px dashed #d2c9b4; display: grid; }
+.guest-links button { display: grid; grid-template-columns: 1fr auto; text-align: left; gap: 4px; background: none; border: 0; padding: 14px 3px; }
+.guest-links button + button { border-top: 1px solid #eee9df; }
+.guest-links span { font-weight: 650; }
+.guest-links i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--route); font-size: 18px; }
+.guest-links small { color: var(--muted); font-size: 12px; }
+.guest-links button:hover { color: var(--route); }
+#err:not(:empty) { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); z-index: 10; font-size: 14px;
+  background: var(--card); border-radius: 12px; padding: 14px 18px; color: #943b30; box-shadow: var(--shadow); width: max-content; max-width: 90vw; }
+
+/* 会话工具与查找窗口 */
+#session { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+#app { width: 100%; flex: 1; border: 0; min-height: 0; }
+.session-bar, .session-status { display: flex; align-items: center; gap: 8px; }
+.session-bar { padding: 8px 18px; flex-wrap: wrap; background: var(--card); border-bottom: 1px solid var(--border); }
+.session-bar button, #manager button {
+  color: var(--oil-ink); font-size: 13px; font-weight: 520; padding: 7px 11px;
+  border: 1px solid var(--border); border-radius: 9px; background: var(--card); white-space: nowrap;
+}
+.session-bar button:hover, #manager button:hover, #jobs[aria-pressed=true] { background: var(--border-soft); }
+.session-bar #search { display: flex; align-items: center; gap: 18px; justify-content: space-between; min-width: 180px; background: #f4f2ea; color: #596b5e; }
+#search kbd { font: 11px -apple-system, sans-serif; color: #67726b; }
+.session-status { margin-left: auto; font-size: 11.5px; color: #52665b; flex-wrap: wrap; }
+#liveState { color: #49624a; }
+#connectMac { color: var(--route); }
+#lock { background: var(--oil-sage); color: white; border-color: var(--oil-sage); }
+#lock:hover { background: #304333; }
+dialog { position: fixed; inset: 0; margin: auto; max-width: min(560px,94vw); max-height: 85svh; overflow: auto;
+  border-radius: 18px; border: 1px solid var(--border); color: var(--text); background: var(--card); box-shadow: 0 22px 75px #182d2330; }
+dialog::backdrop { background: #18291f6e; backdrop-filter: blur(3px); }
+#manager { padding: 24px; line-height: 1.6; }
+#manager p, #manager section { margin: 13px 0; }
+#manager section { border-top: var(--ink); padding-top: 14px; }
+#manager button { margin: 3px 0; }
+#manager a { color: var(--route); }
+#manager #portable, #manager #close { background: var(--oil-sage); color: white; }
+#finder { width: min(600px, 94vw); overflow: hidden; padding: 0; margin-top: min(11svh, 105px); }
+#finder[open] { display: flex; flex-direction: column; }
+.find-head, .find-foot, #find-list [role=option] { display: flex; gap: 14px; align-items: center; }
+.find-head { padding: 18px 20px; }
+.find-head input { flex: 1; min-width: 0; background: transparent; border: none; box-shadow: none; outline: 0; font-size: 16px; padding: 4px 0; }
+.find-tabs.segment { margin: 0 16px 12px; overflow: auto; flex-shrink: 0; }
+.find-tabs button { flex: 1; padding: 7px 9px; }
+#find-list { max-height: 49svh; overflow-y: auto; padding: 0 12px 10px; overscroll-behavior: contain; }
+#find-list [role=option] { padding: 11px 12px; border-radius: 10px; cursor: pointer; }
+#find-list [aria-selected=true] { background: #e4eee6; }
+#find-list [role=option]:hover { background: var(--blue-soft); }
+#find-list small { flex: 0 0 44px; color: #536657; font-size: 12px; }
+#find-list div div { min-width: 0; }
+#find-list b, #find-list span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#find-list b { font-size: 14px; font-weight: 600; }
+#find-list span { font-size: 12px; color: var(--muted); margin-top: 4px; }
+#find-list i { margin-left: auto; font-style: normal; color: var(--oil-sage); }
+.find-foot { padding: 13px 20px; border-top: var(--ink); justify-content: space-between; font-size: 12px; color: var(--muted); }
+
+/* 日程条按实际时间定位，截止项单列。 */
+#weekly { width: 900px; max-width: 95vw; padding: 24px; }
+#weekly header { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; margin-bottom: 22px; }
+#weekly header h2 { font-size: 23px; margin-bottom: 6px; }
+#weekly header p, .week-detail p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+#weekly [data-close] { flex-shrink: 0; padding-inline: 6px; }
+.week-layout { display: grid; grid-template-columns: 1.65fr 1fr; gap: 22px; }
+.week-chart { min-width: 0; }
+.week-axis, #week-rows button { width: 100%; padding: 0 8px; display: grid; grid-template-columns: 48px minmax(0,1fr) 40px; align-items: center; text-align: center; column-gap: 8px; }
+.week-axis { font-size: 11px; color: var(--muted); margin-bottom: 7px; }
+.week-axis > div { display: flex; justify-content: space-between; margin: 0 -6px; }
+#week-rows button { border-radius: 9px; background: none; border: 1px solid transparent; font-weight: 600; font-size: 13px; min-height: 54px; font-variant-numeric: tabular-nums; }
+#week-rows button[aria-pressed=true] { background: #e8efe6; color: var(--oil-sage); }
+#week-rows button:hover { border-color: #a5b4a6; }
+#week-rows small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 2px; }
+.week-track { position: relative; display: block; height: 32px; border-right: 1px solid #dfdfd6;
+  background: repeating-linear-gradient(to right, #dfdfd6 0 1px, transparent 1px var(--tick)); overflow: hidden; }
+.week-track::before { content: ""; position: absolute; top: 50%; right: 0; left: 0; border-top: 1px solid #dfdfd6; }
+.week-track i { position: absolute; height: 16px; top: 8px; border-radius: 4px; background: #4783a5; }
+.week-track i.overlap { background: #c86848d9; outline: 1px solid #a7492d; }
+.week-track i.point { background: #776390; border-radius: 0; }
+.week-key { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 13px; color: #526359; font-size: 12px; }
+.week-key span::before { content: ""; display: inline-block; width: 11px; height: 9px; border-radius: 2px; margin-right: 5px; background: #4783a5; }
+.week-key span:nth-child(2)::before { background: #c86848; }
+.week-key span:last-child::before { width: 3px; background: #776390; }
+.week-detail { min-width: 0; border: var(--ink); border-radius: 13px; padding: 16px; max-height: 450px; overflow-y: auto; background: #f8f6ef; }
+.week-detail h3 { font-size: 16px; margin-bottom: 8px; }
+.week-detail button { border: 0; background: transparent; display: block; width: 100%; padding: 12px 0; text-align: left; overflow-wrap: anywhere; }
+.week-detail button + button { border-top: 1px solid #dfdfd6; }
+.week-detail button:hover span { text-decoration: underline; color: var(--route); }
+.week-detail small { display: block; font-size: 12px; margin-bottom: 4px; color: var(--route); }
+.week-detail em { font-style: normal; color: #a7492d; margin-left: 6px; }
+.week-detail span { font-weight: 600; }
+@media (max-width: 800px) {
+  #weekly { padding: 14px; max-height: 94svh; }
+  #weekly header { margin-bottom: 10px; }
+  #weekly header h2 { font-size: 19px; }
+  #weekly header p { font-size: 11px; }
+  .week-layout { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  #week-rows button, .week-axis { grid-template-columns: 42px minmax(0,1fr) 30px; padding-inline: 2px; }
+  #week-rows button { min-height: 40px; font-size: 11.5px; }
+  .week-key { margin-top: 7px; font-size: 11px; gap: 10px; }
+  .week-detail { padding: 12px; max-height: 30svh; }
+  .week-detail button { padding: 9px 0; }
+}
+@media (max-width: 1100px) {
+  .session-status { order: 5; width: 100%; justify-content: flex-end; }
+  .session-bar #search { flex: 1; min-width: 0; }
+  .main { padding: 18px; }
+  .board-left { padding-inline: 14px; }
+  .board-body { gap: 12px; }
+  .b-row, .open-task { gap: 8px; }
+}
+@media (max-width: 960px) {
+  .sidebar { width: 56px; padding: 18px 6px 12px; }
+  .sidebar .logo, .guest-foot { display: none; }
+  .sidebar .foot { padding: 8px 0; }
+  .sidebar .foot button { margin: 1px auto; width: 40px !important; height: 36px !important; justify-content: center; }
+  .sidebar #sync-badge { display: none; }
+  .board-body { grid-template-columns: minmax(0,1fr); }
+  .main { padding: 15px; }
+  .board-memo { position: relative; min-height: 500px; }
+  #guest-home { margin-top: 0; }
+}
+@media (max-width: 680px) {
+  .session-bar { padding: 6px 8px 5px; gap: 4px; justify-content: space-between; }
+  .session-bar button { font-size: 12px; padding: 7px 8px; border-radius: 7px; }
+  .session-bar #search { justify-content: center; }
+  #search kbd { display: none; }
+  .session-status { justify-content: center; gap: 4px 8px; font-size: 10.5px; min-height: 20px; }
+  .session-status button { border: 0; background: transparent; padding: 4px 0; font-size: 11px; }
+  .sidebar { width: 50px; padding: 10px 4px; }
+  #nav button { margin: 0 0 3px; }
+  .main { padding: 11px 10px 32px; }
+  .page-head { margin-bottom: 17px; }
+  .page-head h2 { font-size: 23px; }
+  #page-home > .page-head, #guest-home > .page-head { padding: 18px 14px; min-height: 140px; border-radius: 14px 14px 0 0;
+    background-position: center, 73% 45%; background-size: cover; background-repeat: no-repeat; }
+  #guest-home > .page-head { min-height: 200px; }
+  #greet, #guest-greet { font-size: 23px; }
+  #greet-date, #guest-date { font-size: 12px; }
+  .quick-actions { gap: 5px; }
+  .quick-actions button { padding: 8px 7px; font-size: 11.5px; }
+  .board-top { padding: 11px 12px; gap: 10px; }
+  .board-top .bt { font-size: 12px; gap: 5px; }
+  .board-top .bt svg { width: 16px; height: 16px; }
+  .board-top .bd, #board-date { font-size: 11px; }
+  .board-body { padding: 11px 0 0; }
+  .desk-section .b-label { font-size: 14px; }
+  .b-sec { padding-top: 12px; }
+  .b-row.ev-row .b-time { width: 77px; }
+  .b-row .b-time { width: 45px; font-size: 11.5px; }
+  .b-row .b-time small, .b-row .b-sub, .b-row .ev-note { font-size: 10.5px; }
+  .b-row .ev-name, .b-row .b-title { font-size: 13px; }
+  .b-row .pill { padding: 3px 7px; font-size: 10.5px; }
+  .b-row > .cb { width: 22px; height: 22px; }
+  #week-strip { gap: 3px; margin: 10px 0 5px; }
+  #week-strip button { font-size: 10.5px; border-radius: 8px; }
+  #week-strip b { font-size: 16px; }
+  .segment button { padding: 6px 8px; font-size: 11.5px; }
+  .mid-goal-card, .board-memo, .card { padding: 14px; }
+  .guest-ticket { grid-template-columns: minmax(0, 1fr); margin-top: 12px; }
+  .guest-gate, .guest-links { padding: 19px; }
+  .guest-gate h3 { font-size: 19px; }
+  .guest-links { border-left: 0; border-top: 1px dashed #d2c9b4; padding-block: 8px; }
+  .card h3, .card h3 .r { flex-wrap: wrap; gap: 7px; }
+  .card h3 .r { line-height: 1.55; }
+  .tt-row { grid-template-columns: 78px minmax(0,1fr) auto; gap: 6px; }
+  .tt-row .tt-day { display: none; }
+  .tt-time { font-size: 11px; }
+  .tt-db-item { flex-wrap: wrap; }
+  .form-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .form-grid > div { min-width: 0 !important; }
+  .form-grid input, .form-grid select { min-width: 0; }
+  .week-nav, .month-nav { justify-content: center; gap: 7px; }
+  .week-nav .label { flex: 1; min-width: 125px; font-size: 13px; }
+  .ledger-picker { margin: 0; }
+  .stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .stat { padding: 12px 10px; }
+  .stat .num { font-size: 18px; }
+  .crs-item, .task-meta, .grp-head { flex-wrap: wrap; }
+  .crs-item .t-meta { flex-wrap: wrap; }
+  .vz-grid, .ds-grid, #page-career .cr-grid { grid-template-columns: minmax(0,1fr); }
+  .vz-bar-row { grid-template-columns: minmax(65px, 38%) minmax(0,1fr) 50px; gap: 6px; }
+  .vz-wrap { gap: 13px; justify-content: center; }
+  .vz-lg span, .vz-lg b, .task-body, .tt-name { overflow-wrap: anywhere; }
+  .repay-row, .place-row, .pj-row { grid-template-columns: minmax(0,1fr) auto auto; gap: 7px; overflow-wrap: anywhere; }
+  .repay-row > div:nth-child(2), .place-row > div:nth-child(2), .pj-row > div:first-child { grid-row: 1; grid-column: 1 / -1; }
+  .repay-row .tt-time { grid-row: 2; grid-column: 1 / -1; }
+  .exp-row { gap: 6px; padding-inline: 0; }
+  .exp-row .exp-date { width: auto; }
+  .exp-row .exp-note { white-space: normal; overflow-wrap: anywhere; }
+  .exp-cat { width: 27px; height: 27px; }
+  .exp-row .exp-del { opacity: 1; padding: 5px; }
+  .exp-day { flex-wrap: wrap; }
+  #exp-trend { gap: 5px; }
+  #exp-trend .tv { font-size: 9px; }
+  .hub-tabs { gap: 5px; }
+  .hub-tabs button, .org-tabs button { padding: 8px 11px; }
+  .find-head { padding: 13px; }
+  .find-tabs.segment { margin-inline: 10px; }
+  .find-tabs button { padding-inline: 6px; }
+  .find-foot span:last-child { display: none; }
+  #finder { margin-top: 3svh; }
+  #find-list { max-height: 44svh; }
+}
+@media (max-width: 365px) {
+  .session-bar button { padding-inline: 5px; }
+  .session-status { font-size: 10px; gap: 4px; }
+  .board-left { padding-inline: 10px; }
+  .quick-actions button { padding-inline: 4px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page.active, .subpage.on { animation: none; }
+  .board-top, #night-tint { transition: none; }
+}
+</style>
+</head>
+<body class="shell">
+  <div id="entry">
+    <aside class="sidebar">
+      <div class="logo">
+        <div class="mark guest-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="2.5"/><path d="M8 21l1.5-5M16 21l-1.5-5M2.5 13h19M8.5 6.5h7"/></svg></div>
+        <h1>亮宏 · 工作台</h1><p>lh·Daily</p>
+      </div>
+      <nav id="nav">
     <button data-page="home" class="active">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
       <span>概览</span>
@@ -1182,8 +1569,55 @@ body{display:block}#entry{display:flex;min-height:100svh}.guest-mark{display:gri
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18"/><path d="M4 15.5l5-5 3.5 3.5L20 6.5"/><path d="M16 6.5h4v4"/></svg>
       <span>个人发展工作台</span>
     </button>
-  </nav><div class="foot guest-foot">个人工作台</div></aside><main class="main"><section class="page active" id="guest-home"><div class="page-head guest-head"><div><h2 id="guest-greet">你好，亮宏</h2><p id="guest-date"></p></div><button class="btn today-open" id="unlock">打开我的工作台</button></div><div class="board"><div class="board-top"><span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="2.5"/><path d="M8 21l1.5-5M16 21l-1.5-5M2.5 13h19M8.5 6.5h7"/></svg> 今日出发 · TODAY</span><span class="bd" id="guest-day"></span></div><div class="board-body"><div class="board-left"><div class="b-sec"><button class="b-label" data-jump="hub-schedule:schedule"><i style="background:var(--blue)"></i>今日日程 · SCHEDULE</button><p class="private-line">解锁后查看今天的安排。</p></div><div class="b-sec"><button class="b-label" data-jump="hub-schedule:todo"><i style="background:var(--orange)"></i>待办事项 · TO DO</button><p class="private-line">解锁后查看待办和完成状态。</p></div><div class="b-sec"><button class="b-label" data-jump="hub-schedule:courses"><i style="background:var(--red)"></i>七日内截止 · DUE SOON</button><p class="private-line">解锁后查看近期截止。</p></div></div><div class="board-right"><div class="mid-goal-card"><div class="b-label"><i style="background:var(--green)"></i>中期目标 · MID-TERM GOALS</div><p class="private-line">目标仅本人可见。</p></div><div class="board-memo"><div class="b-label"><i style="background:var(--purple)"></i>随手记 · MEMO</div><div class="guest-paper"><p class="private-line">解锁后继续写。</p></div></div></div></div></div><div class="card"><h3>近期时间表 · TIMETABLE <button class="btn ghost sm" data-jump="hub-schedule:schedule">打开完整时间表</button></h3><p class="private-line">个人日程仅在解锁后显示。</p></div></section><section class="page" id="guest-hub-schedule"><div class="page-head"><h2>日程 · 任务</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="schedule">时间表</button><button class="chip" data-tab="todo">To Do</button><button class="chip" data-tab="courses">学业</button><button class="chip" data-tab="places">常用信息</button><button class="chip" data-tab="annual">年度规划</button></div><article class="card"><h3 class="panel-title">日程 · 任务</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-life"><div class="page-head"><h2>账单 · 习惯</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="expense">账单</button><button class="chip" data-tab="habits">习惯</button></div><article class="card"><h3 class="panel-title">账单 · 习惯</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-living"><div class="page-head"><h2>生活 · 热爱</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="food">美食</button><button class="chip" data-tab="travel">旅行</button><button class="chip" data-tab="outings">出行计划</button></div><article class="card"><h3 class="panel-title">生活 · 热爱</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-daily"><div class="page-head"><h2>复盘 · 日记</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="daily">每日总结</button><button class="chip" data-tab="diary">日记归档</button><button class="chip" data-tab="changelog">功能更新</button></div><article class="card"><h3 class="panel-title">复盘 · 日记</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-projects"><div class="page-head"><h2>项目 · 推进</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="board">项目看板</button><button class="chip" data-tab="tasks">任务清单</button><button class="chip" data-tab="milestones">里程碑</button><button class="chip" data-tab="notes">备注</button></div><article class="card"><h3 class="panel-title">项目 · 推进</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-orgs"><div class="page-head"><h2>学生工作</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="timeline">活动时间轴</button><button class="chip" data-tab="reminders">筹备提醒</button><button class="chip" data-tab="owners">负责人视图</button><button class="chip" data-tab="ledger">项目台账</button><button class="chip" data-tab="about">说明</button></div><article class="card"><h3 class="panel-title">学生工作</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-career"><div class="page-head"><h2>职业发展</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="jobs">岗位机会</button><button class="chip" data-tab="apps">投递台账</button><button class="chip" data-tab="plans">岗位方案卡</button><button class="chip" data-tab="facts">口径与证据台</button><button class="chip" data-tab="ammo">面试弹药库</button><button class="chip" data-tab="dispatch">投递台</button></div><article class="card"><h3 class="panel-title">职业发展</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-growth"><div class="page-head"><h2>个人发展工作台</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">总览</button><button class="chip" data-tab="timeline">成长时间轴</button><button class="chip" data-tab="library">经历资料库</button><button class="chip" data-tab="add">＋ 记一笔</button><button class="chip" data-tab="caps">能力成长</button><button class="chip" data-tab="future">发展方向</button><button class="chip" data-tab="goals">缺口与复盘</button><button class="chip" data-tab="data">数据与同步</button></div><article class="card"><h3 class="panel-title">个人发展工作台</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><p role="status" class="error" id="err"></p><input hidden id="file" type="file" accept=".alan,application/json"></main></div>
-<div id="session" hidden><div class="bar"><span class="title">亮宏工作台</span><span class="status" id="saveState" role="status"></span><span id="liveState" role="status"></span><button id="connectMac" hidden>连接这台 Mac</button><button id="home">首页</button><button id="jobs">岗位台</button><button id="manage">数据与同步</button><button id="lock">锁定</button></div><iframe id="app" title="个人成长工作台" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe></div>
+  </nav>
+      <div class="foot guest-foot">个人工作台 · 已锁定</div>
+    </aside>
+    <main class="main">
+      <section class="page active" id="guest-home">
+        <div class="page-head">
+          <h2 id="guest-greet">你好，亮宏</h2>
+          <p id="guest-date"></p>
+        </div>
+        <div class="board">
+          <div class="board-top">
+            <span class="bt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="13" rx="2.5"/><path d="M8 21l1.5-5M16 21l-1.5-5M2.5 13h19M8.5 6.5h7"/></svg> 今日出发 · TODAY</span>
+            <span class="bd" id="guest-day"></span>
+          </div>
+          <div class="guest-ticket">
+            <div class="guest-gate">
+              <h3>打开个人工作台</h3>
+              <p>选择你的 .alan 文件，或拖放到这里。</p>
+              <button class="btn today-open" id="unlock">打开我的工作台　↗</button>
+              <p class="guest-help">个人记录解锁后可见，文件在浏览器中读取。</p>
+            </div>
+            <div class="guest-links">
+              <button data-jump="hub-schedule:schedule"><span>时间表</span><small>查看日程和周历</small><i>↗</i></button>
+              <button data-jump="hub-schedule:todo"><span>待办事项</span><small>查看任务和截止日期</small><i>↗</i></button>
+              <button data-jump="hub-daily:diary"><span>日记归档</span><small>回顾随手记</small><i>↗</i></button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="guest-hub-schedule"><div class="page-head"><h2>日程 · 任务</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="schedule">时间表</button><button class="chip" data-tab="todo">To Do</button><button class="chip" data-tab="courses">学业</button><button class="chip" data-tab="places">常用信息</button><button class="chip" data-tab="annual">年度规划</button></div><article class="card"><h3 class="panel-title">日程 · 任务</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-life"><div class="page-head"><h2>账单 · 习惯</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="expense">账单</button><button class="chip" data-tab="habits">习惯</button></div><article class="card"><h3 class="panel-title">账单 · 习惯</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-living"><div class="page-head"><h2>生活 · 热爱</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="food">美食</button><button class="chip" data-tab="travel">旅行</button><button class="chip" data-tab="outings">出行计划</button></div><article class="card"><h3 class="panel-title">生活 · 热爱</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-daily"><div class="page-head"><h2>复盘 · 日记</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="daily">每日总结</button><button class="chip" data-tab="diary">日记归档</button><button class="chip" data-tab="changelog">功能更新</button></div><article class="card"><h3 class="panel-title">复盘 · 日记</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-projects"><div class="page-head"><h2>项目 · 推进</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="board">项目看板</button><button class="chip" data-tab="tasks">任务清单</button><button class="chip" data-tab="milestones">里程碑</button><button class="chip" data-tab="notes">备注</button></div><article class="card"><h3 class="panel-title">项目 · 推进</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-orgs"><div class="page-head"><h2>学生工作</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="timeline">活动时间轴</button><button class="chip" data-tab="reminders">筹备提醒</button><button class="chip" data-tab="owners">负责人视图</button><button class="chip" data-tab="ledger">项目台账</button><button class="chip" data-tab="about">说明</button></div><article class="card"><h3 class="panel-title">学生工作</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-career"><div class="page-head"><h2>职业发展</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">概览</button><button class="chip" data-tab="jobs">岗位机会</button><button class="chip" data-tab="apps">投递台账</button><button class="chip" data-tab="plans">岗位方案卡</button><button class="chip" data-tab="facts">口径与证据台</button><button class="chip" data-tab="ammo">面试弹药库</button><button class="chip" data-tab="dispatch">投递台</button></div><article class="card"><h3 class="panel-title">职业发展</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section><section class="page" id="guest-hub-growth"><div class="page-head"><h2>个人发展工作台</h2></div><div class="hub-tabs"><button class="chip" data-tab="overview">总览</button><button class="chip" data-tab="timeline">成长时间轴</button><button class="chip" data-tab="library">经历资料库</button><button class="chip" data-tab="add">＋ 记一笔</button><button class="chip" data-tab="caps">能力成长</button><button class="chip" data-tab="future">发展方向</button><button class="chip" data-tab="goals">缺口与复盘</button><button class="chip" data-tab="data">数据与同步</button></div><article class="card"><h3 class="panel-title">个人发展工作台</h3><p class="private-line">解锁后查看个人记录。</p><button class="btn ghost" data-unlock>打开我的工作台</button></article></section>
+      <p role="alert" id="err"></p>
+      <input hidden id="file" type="file" accept=".alan,application/json">
+    </main>
+  </div>
+  <div id="session" hidden>
+    <header class="session-bar">
+      <button id="home">首页</button>
+      <button id="jobs">岗位台</button>
+      <button id="search"><span>搜索工作台</span><kbd>⌘ K</kbd></button>
+      <div class="session-status">
+        <span id="saveState" role="status"></span>
+        <span id="liveState" role="status"></span>
+        <button id="connectMac" hidden>连接这台 Mac</button>
+      </div>
+      <button id="manage">数据与同步</button>
+      <button id="lock">锁定</button>
+    </header>
+    <iframe id="app" title="个人成长工作台" sandbox="allow-scripts allow-same-origin allow-modals allow-downloads allow-popups allow-popups-to-escape-sandbox"></iframe>
+  </div>
 <dialog id="manager"><h2>数据与同步</h2><p>修改会加密保存在当前浏览器。把最新工作台文件带到另一台设备，即可接着使用。</p><p id="liveHelp">在这台 Mac 上，已确认的 GPT 变更和网页编辑通过本机同步服务交换。</p><div id="liveConflict" hidden><p>本设备和同步库各有改动。选择前会导出浏览器副本。</p><button id="useBrowser">保留浏览器版本</button> <button id="useService">读取同步库版本</button></div><button id="retryLive">重新连接本机</button> <a href="http://127.0.0.1:47919/" target="_blank" rel="noopener noreferrer">本机同步入口</a><section><button id="portable">下载最新工作台文件</button> <button id="patch">导入 GPT 变更单</button><input hidden id="patchFile" type="file" accept=".json"></section><section><strong>同步到自己的私有 GitHub 仓库</strong><p>可选。输入仅限私有工作台仓库、具有 Contents 读写权限的细粒度令牌。令牌仅在本次打开期间使用。</p><input id="token" type="password" autocomplete="off" placeholder="GitHub 细粒度令牌" aria-label="GitHub 细粒度令牌"><p><button id="pull">读取云端版本</button> <button id="push">保存至私有仓库</button></p></section><p id="notice" role="status"></p><button id="close">关闭</button></dialog><script>(() => {
   'use strict';
 if(location.origin==='http://127.0.0.1:47919' && location.hash==='#connect'){document.body.style.cssText='display:block;padding:36px;line-height:1.8';document.body.innerHTML="<h1>工作台 · 本机连接</h1><p id=\"status\">此窗口用于连接这台 Mac 上的私人工作台。</p><p><a href=\"/\">在此窗口打开完整工作台</a></p>";
@@ -1209,6 +1643,7 @@ window.addEventListener('message',async event=>{
   const repoUrl = 'https://api.github.com/repos/lianghong118/alan-life-workbench';
   const stateUrl = repoUrl + '/contents/independent/records.enc.json';
   const expected = 'b62e2ca650d238b53a7a1da8a3c5e72ec2f6654aa17f6f5f1ded09cc08d190a5';
+  const homeUpdates = [[467175,467196,"历史记录 · 当前连接状态见顶栏"],[486916,486947,"补录后请查看顶栏保存状态。"],[487199,487210,"成长资料与备份"],[487243,487277,"跨设备使用最新工作台文件，IMA 需单独导出并上传。"],[488193,488204,"② 工作台同步"],[489410,489582,"导出 Markdown 后，在 IMA 上传并选择替换。完成后点「标记已回灌 IMA」。\n"],[638515,638548,"暂无历史同步记录。"],[676379,677365,"  station.renderAgenda();\n"],[677981,678034,"  const orderedTodos = todosActive.slice().sort((a,b)=>{"],[678412,680517,"  });\n  station.renderTasks(orderedTodos);\n  station.renderDeadlines();\n"],[680553,680593,"  renderNotes(false);\n  renderHomeCharts();\n\n  /* ---- 底部快捷信息条"],[680629,680737,"  const spent = ledger.monthTotal(mo);\n"],[681151,681181,"本月支出 <b>${spent}"],[687469,687519,"  noteSaveTimer=setTimeout(()=>{noteSaveTimer=null; commitNote(n);},550);"],[699715,699774,"  let timer=null;\n  function commitGoals(){\n    if(!timer) return;\n    clearTimeout(timer);\n    timer=null;\n    save();\n    document.getElementById(\"mg-save\").textContent=\"已保存 · \"+nowHM();\n  }\n  window.alanFlushEditors=()=>{flushNoteSave(); commitGoals();};\n  window.alanEditsPending=()=>Boolean(noteSaveTimer || timer);\n  el.addEventListener(\"input\",function(){"],[699948,700082,"    timer=setTimeout(commitGoals,500);\n"],[700264,700340,"  const on=(typeof force===\"boolean\")?force:!card.classList.contains(\"zen\");\n  document.body.classList.toggle(\"note-focused\",on);"],[713448,713509,"  station.alignWeek();\n  document.getElementById(\"cal-scroll\").scrollTop = 9*HOUR_H;"],[718217,718292,"  g(\"ee-start\").value=ev.start??\"\"; g(\"ee-end\").value=ev.end??\"\";"],[737643,740899,"  ledger.renderMonth(list, key);\n"],[757196,757244,"记录保存在本机，学生工作台账是独立模块"],[757287,757318,"各组织的台账相互独立，连接状态见顶栏。"],[793169,793215,"  expCatFilter=f.dataset.exf; renderExpense();\n});\ndocument.addEventListener(\"click\", e=>{"],[916620,916877,"  set(\"gs-cloud\", \"查看顶栏\");\n  set(\"gs-cloud-d\", \"在「数据与同步」中管理连接和备份\");\n"],[917144,917175,"    const allOk=imaOk;"],[917176,917239,"    pill.textContent=imaOk?\"IMA 无新增改动\":\"有改动待回灌 IMA\";"],[920539,920656,"    const wrap = d.querySelector(\".wrap\");\n    if (!wrap || !f.offsetWidth) return;\n    const h = Math.max(780, Math.ceil(wrap.offsetTop + wrap.offsetHeight) + 12);\n    if (f.offsetHeight !== h) f.style.height = h + \"px\";"],[924103,924289,"  const spend = ledger.monthTotal(mo);\n"],[924624,924651,"'本月支出', spend"],[943431,943505,"  const total=ledger.total(pending);"],[943650,943699,"待还合计</div><div class=\"num\">${total}"],[964342,964363,"点击文字可补充，保存状态见顶栏"],[971985,972275,""],[972953,973067,"ledger.overview(out)"],[976881,976918,"function renderHomeCharts(){"],[977328,977346,"累计待办完成率 · 近 14 天日程密度"],[977752,977783,"完成率按全部待办计算，含已归档任务。"],[977796,977810,"}\nfunction renderVizAll(){\n  /* 职业发展概览 */"],[987409,987498,"    var rows = days[d], sum = ledger.total(rows, \"\");\n"],[987583,987629,"' · ' + sum"],[1022613,1022681,"  var spent = ledger.total(mm);"],[1023274,1023325,"spent, \"按币种统计\""],[1038967,1038984,"修改后点「保存」写回本机"],[1045304,1045329,"// 金额使用原始币种，历史未标记记录沿用原账单的人民币默认值。\nconst ledger = (() => {\n  const units = ['¥', 'HK$'];\n  const currency = row => row.cur || '¥';\n  const money = (unit, value) => unit + value.toLocaleString('zh-CN', {maximumFractionDigits: 2});\n  const sum = rows => rows.reduce((amount, row) => amount + (Number(row.amount) || 0), 0);\n  const expenses = month => DB.expenses.filter(x => x.type === '支出' && x.date.slice(0, 7) === month);\n  const byUnit = (rows, unit) => rows.filter(x => currency(x) === unit);\n  function total(rows, empty = '¥0') {\n    return units.filter(unit => rows.some(x => currency(x) === unit))\n      .map(unit => money(unit, sum(byUnit(rows, unit)))).join(' / ') || empty;\n  }\n  function categories(rows, unit) {\n    const amounts = new Map();\n    for (const row of rows) {\n      const label = row.cat || '其他';\n      amounts.set(label, (amounts.get(label) || 0) + (Number(row.amount) || 0));\n    }\n    return [...amounts].sort((a, b) => b[1] - a[1]).map(([label, value], i) => ({\n      label, value, display: money(unit, value), color: CATS[label]?.[1] || vzColor(i)\n    }));\n  }\n  function overview(out) {\n    const charts = units.map(unit => {\n      const rows = byUnit(out, unit);\n      if (!rows.length) return '';\n      return vzDonut(categories(rows, unit), {center: money(unit, sum(rows)), centerSub: '本月支出', size: 124});\n    });\n    return '<div class=\"ledger-charts\">' + (charts.join('') || '<div class=\"vz-empty\">本月暂无支出</div>') + '</div>';\n  }\n\n  let selected = '';\n  const picker = document.createElement('div');\n  picker.className = 'ledger-picker segment';\n  picker.setAttribute('role', 'group');\n  picker.setAttribute('aria-label', '账单统计币种');\n  picker.innerHTML = '<button data-unit=\"¥\">¥ 人民币</button><button data-unit=\"HK$\">HK$ 港币</button>';\n  document.querySelector('#page-expense .month-nav').append(picker);\n  picker.onclick = event => {\n    const button = event.target.closest('button');\n    if (!button) return;\n    selected = button.dataset.unit;\n    renderExpense();\n  };\n\n  function renderMonth(list, key) {\n    const unit = selected || (list.length && list.every(x => x.cur === 'HK$') ? 'HK$' : '¥');\n    for (const button of picker.children) button.setAttribute('aria-pressed', button.dataset.unit === unit);\n    const records = byUnit(list, unit);\n    const out = records.filter(x => x.type === '支出');\n    const spent = sum(out);\n    const income = sum(records.filter(x => x.type === '收入'));\n    const months = Array.from({length: 6}, (_, i) => {\n      const date = monthKey(moOffset - 5 + i);\n      const month = mk(date.getFullYear(), date.getMonth());\n      return {month, value: sum(byUnit(expenses(month), unit))};\n    });\n    const previous = months[4].value;\n    const trend = previous > 0 ? ((spent - previous) / previous * 100) : null;\n    const budget = Number(DB.settings.budget) || 0;\n    const balance = budget > 0 ? money('¥', budget - spent) : '未设置';\n    const budgetCard = unit === '¥'\n      ? `<button class=\"stat ${spent > budget && budget ? 's-red' : 's-green'}\" data-set-budget=\"1\">\n          <span class=\"label\">${budget ? '人民币预算剩余 · 调整' : '设置人民币月预算'}</span>\n          <span class=\"num\">${balance}</span>\n          ${budget ? `<span class=\"label\">预算 ${money('¥', budget)} · 已用 ${Math.round(spent / budget * 100)}%</span>` : ''}\n        </button>`\n      : stat(money(unit, income - spent), '本月收支差额', 's-purple', '');\n    document.getElementById('exp-stats').innerHTML = [\n      stat(money(unit, spent), '本月支出', 's-orange', ''),\n      stat(money(unit, income), '本月收入', 's-green', ''),\n      stat(trend === null ? '—' : (trend > 0 ? '↑' : trend < 0 ? '↓' : '') + Math.abs(trend).toFixed(0) + '%',\n        '支出环比', 's-blue', ''), budgetCard\n    ].join('');\n\n    const cats = categories(out, unit);\n    document.getElementById('exp-pie').innerHTML = vzDonut(cats, {\n      center: money(unit, spent), centerSub: key, size: 136, legend: false\n    });\n    document.getElementById('exp-cats').innerHTML = cats.map(cat => {\n      const share = spent > 0 ? Math.max(0, Math.min(100, cat.value / spent * 100)) : 0;\n      return `<div class=\"cat-bar\"><div class=\"top\"><b>${esc(cat.label)}</b>\n        <span class=\"money\">${cat.display} · ${Math.round(share)}%</span></div>\n        <div class=\"track\"><div class=\"fill\" style=\"width:${share}%;background:${cat.color}\"></div></div></div>`;\n    }).join('');\n    const max = Math.max(1, ...months.map(x => x.value));\n    document.getElementById('exp-trend').innerHTML = months.map(({month, value}) =>\n      `<div class=\"tbar ${month === key ? 'cur' : ''}\" title=\"${month} · ${money(unit, value)}\">\n         <div class=\"tv\">${value >= 1000 ? (value / 1000).toFixed(1) + 'k' : +value.toFixed(2)}</div>\n         <div class=\"bar\" style=\"height:${Math.max(3, value * 78 / max)}px\"></div>\n         <div class=\"tm\">${Number(month.slice(5))}月</div></div>`\n    ).join('');\n    document.querySelector('#exp-list').previousElementSibling.querySelector('span').textContent =\n      '全部币种 · 点记录编辑，点币种切换';\n  }\n  return {total, monthTotal: month => total(expenses(month)), overview, renderMonth};\n})();\n\nconst station = (() => {\n  const el = id => document.getElementById(id);\n  const home = el('page-home');\n  const weekDays = ['日', '一', '二', '三', '四', '五', '六'];\n  const sections = home.querySelectorAll('.board-left .b-sec');\n  let dayOffset = 0;\n  let taskFilter = 'default';\n  let expanded = false;\n  let orderedTasks = [];\n\n  document.documentElement.style.setProperty('--station-art', getComputedStyle(document.body, '::before').backgroundImage);\n  for (const button of nav.querySelectorAll('button')) {\n    button.title = button.textContent.trim();\n    button.setAttribute('aria-label', button.title);\n  }\n  for (const button of document.querySelectorAll('.sidebar .foot button')) button.title = button.textContent.trim();\n  el('sync-badge').title = '查看数据与同步';\n  const chat = el('ai-fab');\n  chat.insertAdjacentHTML('beforeend', '<span>ChatGPT</span>');\n  document.querySelector('.sidebar .foot').prepend(chat);\n\n  home.querySelector('.page-head').insertAdjacentHTML('beforeend', `\n    <div class=\"quick-actions\">\n      <button id=\"week-review\">一周总览</button>\n      <button data-add=\"ev\">＋ 日程</button><button data-add=\"td\">＋ 待办</button>\n      <button data-add=\"ex\">记一笔账</button>\n    </div>`);\n  const forms = {\n    ev: ['schedule', 'ev-title'], td: ['todo', 'td-title'], ex: ['expense', 'ex-amount']\n  };\n  function quickAdd(key) {\n    const [page, input] = forms[key];\n    goto(page);\n    const form = el(key + '-form');\n    if (!form.classList.contains('open')) {\n      el(key + '-toggle').click();\n      if (key === 'ev') {\n        el('ev-kind').value = 'once';\n        el('ev-date').value = v15Iso(dayAt(dayOffset));\n        syncKindFields('ev');\n      }\n    }\n    form.scrollIntoView({block: 'center'});\n    el(input).focus({preventScroll: true});\n  }\n\n  function heading(section, name, extra) {\n    const old = section.querySelector('.b-label');\n    const head = document.createElement('div');\n    head.className = 'desk-section';\n    head.innerHTML = `<button class=\"b-label\" data-go=\"${old.dataset.go}\" title=\"${old.title}\">\n      ${old.querySelector('i').outerHTML}<span>${name}</span></button>${extra}`;\n    old.replaceWith(head);\n  }\n  heading(sections[0], '今日日程', '<button class=\"text-action\" data-go=\"hub-schedule:schedule\">周视图 ↗</button>');\n  heading(sections[1], '待办事项', `<div class=\"segment\" role=\"group\" aria-label=\"筛选首页待办\">\n    <button data-filter=\"default\">全部</button><button data-filter=\"due\" title=\"逾期及未来七天截止\">临期</button>\n    <button data-filter=\"high\">高优先</button></div>`);\n  heading(sections[2], '学业截止', '<span class=\"desk-detail\">逾期及未来七天</span>');\n  el('board-events').insertAdjacentHTML('beforebegin', '<div id=\"week-strip\" role=\"group\" aria-label=\"未来七天日程\"></div>');\n  el('board-date').outerHTML = '<button id=\"board-date\" title=\"回到今天的日程\"></button>';\n  el('note-card').querySelector('.b-label').insertAdjacentHTML('beforeend',\n    '<button class=\"text-action\" id=\"find-note\">查找笔记</button>');\n  el('find-note').onclick = () => finder.open('随手记');\n  el('board-date').onclick = () => selectDay(0);\n\n  function dayAt(offset) {\n    const date = new Date();\n    date.setDate(date.getDate() + offset);\n    return date;\n  }\n  function selectDay(offset) {\n    dayOffset = offset;\n    renderAgenda();\n    el('week-strip').children[offset].focus({preventScroll: true});\n  }\n  const timeLabel = event => [event.start, event.end].filter(Boolean).join('–') || '时间待定';\n  let lastDate = todayStr();\n  function renderAgenda() {\n    if (lastDate !== todayStr()) {\n      dayOffset = 0;\n      lastDate = todayStr();\n    }\n    const now = new Date();\n    const minutes = now.getHours() * 60 + now.getMinutes();\n    const parseMinutes = time => {\n      const parts = /^(\\d{1,2}):(\\d{2})/.exec(time || '');\n      return parts ? Number(parts[1]) * 60 + Number(parts[2]) : NaN;\n    };\n    const days = Array.from({length: 7}, (_, i) => {\n      const date = dayAt(i);\n      return {date, items: eventsOfDate(date), label: i === 0 ? '今天' : i === 1 ? '明天' : '周' + weekDays[date.getDay()]};\n    });\n    const current = days[0].items.find(e => parseMinutes(e.start) <= minutes && parseMinutes(e.end) > minutes);\n    const upcoming = days[0].items.find(e => parseMinutes(e.start) > minutes);\n    const next = current || upcoming;\n    el('board-date').textContent = next\n      ? [current ? '进行中' : '下一站', next.start, evParts(next).name || next.title].join('  ')\n      : days[0].items.length ? '今天暂无后续安排' : '今天暂无日程';\n    const {date, items} = days[dayOffset];\n    sections[0].querySelector('.b-label span').textContent =\n      dayOffset ? `${date.getMonth() + 1} 月 ${date.getDate()} 日 · 周${weekDays[date.getDay()]}` : '今日日程';\n    const html = days.map(({date, items, label}, i) => {\n      const text = `${date.getMonth()+1} 月 ${date.getDate()} 日，${items.length} 项日程`;\n      return `<button data-day=\"${i}\" aria-pressed=\"${dayOffset === i}\" title=\"${text}\" aria-label=\"${label}，${text}\">\n        ${label}<b>${date.getDate()}</b><span>${'<i></i>'.repeat(Math.min(3, items.length))}</span></button>`;\n    }).join('');\n    const strip = el('week-strip');\n    if (strip.innerHTML !== html) strip.innerHTML = html;\n    const rows = items.map(event => {\n      const part = evParts(event);\n      const highlight = !dayOffset && event === next;\n      const tag = highlight ? (current ? '进行中' : '下一站') : catName(event.tag);\n      return `<button class=\"b-row ev-row ${highlight ? 'on-route' : ''}\" data-edit-ev=\"${esc(event.id)}\"\n        title=\"${event.kind === 'weekly' ? '编辑每周重复日程' : '编辑日程'}\">\n        <span class=\"b-time\">${esc(timeLabel(event))}<small>${esc(event.loc || '地点待定')}</small></span>\n        <span class=\"b-main\">${part.code ? '<span class=\"ev-code\">'+esc(part.code)+'</span>' : ''}\n          <span class=\"ev-name\">${esc(part.name || event.title)}</span>\n          ${part.note ? '<span class=\"ev-note\">'+esc(part.note)+'</span>' : ''}</span>\n        <span class=\"pill ${highlight ? 'blue' : catColor(event.tag)}\">${esc(tag)}</span></button>`;\n    }).join('') || '<button class=\"desk-empty\" data-add=\"ev\">当天暂无安排，添加日程 ＋</button>';\n    if (el('board-events').innerHTML !== rows) el('board-events').innerHTML = rows;\n  }\n\n  function dueSoon(item) {\n    const date = tdDueDate(item);\n    return date && date <= v15Iso(dayAt(7));\n  }\n  function dueOrder(a, b) {\n    return String(a.due).localeCompare(String(b.due));\n  }\n  function dueLabel(item) {\n    const date = tdDueDate(item);\n    if (!date) return '待定';\n    const time = String(item.due).slice(11, 16);\n    const label = date === todayStr() ? '今天' : date === v15Iso(dayAt(1)) ? '明天' : date.slice(5).replace('-', '/');\n    return `<span class=\"${date < todayStr() ? 'late' : ''}\">${esc(label)}</span>` +\n      (date < todayStr() ? '<small class=\"late\">已逾期</small>' : time ? '<small>' + esc(time) + '</small>' : '');\n  }\n  function renderTasks(tasks) {\n    orderedTasks = tasks;\n    const due = tasks.filter(dueSoon).sort(dueOrder);\n    const list = taskFilter === 'high' ? tasks.filter(x => x.pri === '高') : taskFilter === 'due' ? due : tasks;\n    for (const button of home.querySelectorAll('[data-filter]')) {\n      button.setAttribute('aria-pressed', button.dataset.filter === taskFilter);\n    }\n    home.querySelector('[data-filter=\"due\"]').textContent = '临期 ' + due.length;\n    const shown = expanded ? list : list.slice(0, 5);\n    const rows = shown.map(x => `<div class=\"b-row\">\n      <button class=\"cb\" data-tg=\"${esc(x.id)}\" data-home-tg=\"1\" aria-label=\"完成 ${esc(x.title)}\">✓</button>\n      <button class=\"open-task\" data-task=\"${esc(x.id)}\"><span class=\"b-time\">${dueLabel(x)}</span>\n      <span class=\"b-main\"><span class=\"b-title\">${esc(x.title)}</span>\n      <span class=\"b-sub\">${esc([tdGroupName(x.group), x.cat].filter(Boolean).join(' · '))}</span></span>\n      <span class=\"pill ${x.pri === '高' ? 'red' : x.pri === '中' ? 'orange' : 'gray'}\">${esc(x.pri || '低')}</span>\n      </button></div>`).join('');\n    const more = list.length > 5 ? `<button class=\"text-action more-tasks\" aria-expanded=\"${expanded}\">${expanded ? '收起' : '展开剩余 ' + (list.length-5) + ' 项'} </button>` : '';\n    el('board-todos').innerHTML = rows ? rows + more : '<div class=\"empty\">当前没有符合条件的待办</div>';\n  }\n  function renderDeadlines() {\n    const due = DB.courseItems.filter(x => !x.done && dueSoon(x)).sort(dueOrder);\n    el('board-due').innerHTML = due.map(x => {\n      const course = DB.courses.find(c => String(c.id) === String(x.courseId));\n      return `<button class=\"b-row\" data-assignment=\"${esc(x.id)}\">\n        <span class=\"b-time\">${dueLabel(x)}</span><span class=\"b-main\">\n        <span class=\"b-title\">${esc(x.title)}</span><span class=\"b-sub\">${esc(course?.name || '')}</span></span>\n        ${x.w ? '<span class=\"pill gray\">' + esc(x.w) + '%</span>' : ''}</button>`;\n    }).join('') || '<div class=\"empty\">七天内没有作业截止</div>';\n  }\n  home.addEventListener('click', event => {\n    const button = event.target.closest('button');\n    if (!button) return;\n    const {filter, task, assignment, day, add} = button.dataset;\n    if (add) quickAdd(add);\n    if (day !== undefined) selectDay(Number(day));\n    if (filter || button.classList.contains('more-tasks')) {\n      expanded = filter ? false : !expanded;\n      if (filter) taskFilter = filter;\n      renderTasks(orderedTasks);\n    }\n    if (task) finder.showTask(task);\n    if (assignment) finder.showAssignment(assignment);\n  });\n  // 周历标题跟随横向滚动，窄屏上优先显示今天。\n  const calendar = el('cal-scroll');\n  const header = el('cal-head');\n  function syncHeader() {\n    header.style.width = calendar.scrollWidth + 'px';\n    header.style.transform = 'translateX(-' + calendar.scrollLeft + 'px)';\n  }\n  function alignWeek() {\n    if (!calendar.clientWidth) return;\n    const today = calendar.querySelector('.day-col.today');\n    calendar.scrollLeft = today ? today.offsetLeft - calendar.clientWidth / 2 + today.clientWidth / 2 : 0;\n    syncHeader();\n  }\n  calendar.addEventListener('scroll', syncHeader, {passive: true});\n  new ResizeObserver(alignWeek).observe(calendar);\n  setInterval(() => {\n    if (home.classList.contains('active') && !el('week-strip').contains(document.activeElement) &&\n        !el('board-events').contains(document.activeElement)) renderAgenda();\n  }, 60000);\n  return {renderAgenda, renderTasks, renderDeadlines, alignWeek, quickAdd, timeLabel, dayAt, weekDays};\n})();\n\n// 每次打开时从当前页面取值。查询和结果只保留到弹窗关闭。\nconst finder = (() => {\n  const dialog = document.createElement('dialog');\n  dialog.id = 'finder';\n  dialog.setAttribute('aria-label', '搜索工作台');\n  dialog.innerHTML = `<div class=\"find-head\">\n      <input autofocus type=\"search\" placeholder=\"输入关键词或日期\" aria-label=\"搜索工作台\"\n        autocomplete=\"off\" role=\"combobox\" aria-controls=\"find-list\" aria-expanded=\"true\" aria-autocomplete=\"list\">\n      <button class=\"text-action\" data-close>关闭</button></div>\n    <div class=\"find-tabs segment\" role=\"group\" aria-label=\"搜索范围\"></div>\n    <div id=\"find-list\" role=\"listbox\" aria-label=\"搜索结果\"></div>\n    <div class=\"find-foot\"><span role=\"status\"></span><span>↑ ↓ 选择　↵ 打开　Esc 关闭</span></div>`;\n  document.body.append(dialog);\n  const input = dialog.querySelector('input');\n  const tabs = dialog.querySelector('.find-tabs');\n  const list = dialog.querySelector('#find-list');\n  const types = ['全部', '页面', '日程', '待办', '作业', '随手记'];\n  tabs.innerHTML = types.map(type => `<button>${type}</button>`).join('');\n  let entries = [], results = [], current = 0, scope = '全部';\n\n  function reveal(target) {\n    if (!target) return;\n    target.scrollIntoView({block:'center'});\n    target.classList.add('found-record');\n    setTimeout(() => target.classList.remove('found-record'), 2100);\n  }\n  function showTask(id) {\n    goto('todo');\n    if (tdCat !== '全部') document.querySelector('#td-filter [data-cat=\"全部\"]').click();\n    const row = document.querySelector(`#todo-list [data-tg=\"${CSS.escape(String(id))}\"]`);\n    if (row) return reveal(row.closest('.task-row'));\n    const completed = document.querySelector(`[data-td-restore=\"${CSS.escape(String(id))}\"]`);\n    if (completed) {\n      document.getElementById('todo-archive-card').classList.add('open');\n      reveal(completed.closest('.td-arch-row'));\n    }\n  }\n  function showAssignment(id) {\n    goto('courses');\n    if (crsSem !== '全部') document.querySelector('#crs-filter [data-sem=\"全部\"]').click();\n    reveal(document.querySelector(`[data-ci=\"${CSS.escape(String(id))}\"]`)?.closest('.crs-item'));\n  }\n  function showNote(note) {\n    flushNoteSave();\n    goto('home');\n    setCurNote(note.id);\n    renderNotes(true);\n    reveal(document.getElementById('note-card'));\n  }\n  function index() {\n    const add = (type, title, detail, run, extra = '') => {\n      title = title || '未命名';\n      entries.push({type, title, detail, run, text: [type, title, detail, extra].join(' ').toLowerCase()});\n    };\n    for (const [key, label] of [['ev','新增日程'], ['td','新增待办'], ['ex','记一笔账']]) {\n      add('页面', label, '快速新增', () => station.quickAdd(key));\n    }\n    for (const b of nav.querySelectorAll('[data-page]')) {\n      const page = b.dataset.page;\n      const title = b.textContent.trim();\n      add('页面', title, '工作台', () => goto(page));\n      for (const [key, label] of (HUB_SUBS[page] || []).slice(1)) {\n        add('页面', label, title, () => {goto(page); hubGoto(page, key);}, key === 'todo' ? '待办 任务' : '');\n      }\n      if (page === 'orgs') {\n        for (const org of ORG_DEFS.filter(o => o.k !== 'home')) {\n          add('页面', org.name, title, () => {goto(page); orgSwitch(org.k);});\n        }\n      }\n    }\n    for (const record of DB.events) {\n      const part = evParts(record);\n      const date = record.kind === 'weekly' ? '每周' + '日一二三四五六'[record.weekday] : record.date;\n      const detail = [date, station.timeLabel(record), record.loc].filter(Boolean).join(' · ');\n      add('日程', [part.code, part.name].filter(Boolean).join(' '), detail, () => openEvEdit(record.id), part.note);\n    }\n    for (const task of DB.todos.slice().sort((a,b) => Number(!!a.done) - Number(!!b.done))) {\n      add('待办', task.title, [task.done ? '已完成' : '待办', task.due, task.cat].filter(Boolean).join(' · '),\n          () => showTask(task.id), task.note);\n    }\n    for (const item of DB.courseItems) {\n      const course = DB.courses.find(c => String(c.id) === String(item.courseId));\n      if (course) add('作业', item.title, [course.name, item.due, item.done && '已完成'].filter(Boolean).join(' · '),\n          () => showAssignment(item.id), item.note);\n    }\n    for (const note of noteList()) {\n      add('随手记', note.title, note.date || '', () => showNote(note), notePlain(note.html));\n    }\n  }\n  function select(position, scroll = true) {\n    if (!results.length) return;\n    list.children[current]?.setAttribute('aria-selected', 'false');\n    current = (position + results.length) % results.length;\n    const row = list.children[current];\n    row.setAttribute('aria-selected', 'true');\n    input.setAttribute('aria-activedescendant', row.id);\n    if (scroll) row.scrollIntoView({block:'nearest'});\n  }\n  function render() {\n    const terms = input.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);\n    results = entries.filter(entry => (scope === '全部' || entry.type === scope) && terms.every(t => entry.text.includes(t)));\n    if (terms.length) {\n      const rank = row => terms.every(t => row.title.toLowerCase().includes(t)) ? 0 : 1;\n      results.sort((a, b) => rank(a) - rank(b));\n    }\n    const hint = !terms.length && scope === '全部';\n    if (hint) results = results.filter(row => row.type === '页面');\n    dialog.querySelector('[role=\"status\"]').textContent = hint ? '快速前往' : results.length + ' 个结果';\n    for (const button of tabs.children) button.setAttribute('aria-pressed', button.textContent === scope);\n    list.innerHTML = results.map((entry, i) =>\n      `<div id=\"hit-${i}\" role=\"option\" data-index=\"${i}\" aria-selected=\"false\">\n        <small>${entry.type}</small><div><b>${esc(entry.title)}</b><span>${esc(entry.detail)}</span></div><i>↗</i>\n      </div>`).join('') || '<p class=\"empty\">没有匹配项，试试其他关键词或搜索范围。</p>';\n    list.scrollTop = 0;\n    input.removeAttribute('aria-activedescendant');\n    select(0, false);\n  }\n  function choose(i) {\n    const result = results[i];\n    if (!result) return;\n    dialog.close();\n    if (result.type !== '随手记' && document.body.classList.contains('note-focused')) toggleZen(false);\n    result.run();\n  }\n  function open(type = '全部') {\n    if (dialog.open) {input.focus(); return;}\n    if (document.querySelector('dialog[open], .modal-mask.open')) return;\n    scope = type;\n    entries = [];\n    input.value = '';\n    index();\n    render();\n    dialog.showModal();\n    input.focus();\n  }\n  function shortcut(e) {\n    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.isComposing && e.key.toLowerCase() === 'k') {\n      e.preventDefault();\n      open();\n    }\n  }\n  document.addEventListener('keydown', shortcut);\n  document.getElementById('growth-frame').addEventListener('load', e =>\n    e.target.contentDocument?.addEventListener('keydown', shortcut));\n  input.oninput = render;\n  input.onkeydown = event => {\n    if (event.isComposing) return;\n    if (event.key === 'Enter') {event.preventDefault(); choose(current);}\n    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {\n      event.preventDefault();\n      select(current + (event.key === 'ArrowDown' ? 1 : -1));\n    }\n  };\n  tabs.onclick = e => {\n    if (!e.target.matches('button')) return;\n    scope = e.target.textContent;\n    render();\n    input.focus();\n  };\n  list.onclick = e => {\n    const row = e.target.closest('[data-index]');\n    if (row) choose(Number(row.dataset.index));\n  };\n  dialog.onclick = e => {\n    if (e.target === dialog || e.target.closest('[data-close]')) dialog.close();\n  };\n  dialog.addEventListener('keydown', e => {\n    if (e.key !== 'Escape' || e.isComposing) return;\n    e.preventDefault();\n    e.stopPropagation();\n    dialog.close();\n  });\n  dialog.onclose = () => {\n    if (dialog.open) return;\n    entries = []; results = [];\n    input.value = '';\n    list.replaceChildren();\n  };\n  window.alanFind = open;\n  return {open, showTask, showAssignment};\n})();\n\n// 同一条每周日程按原时间表展开。未知结束时间只标开始点，不推断占用时长。\n(() => {\n  const panel = document.createElement('dialog');\n  panel.id = 'weekly';\n  panel.setAttribute('aria-labelledby', 'week-title');\n  panel.innerHTML = `<header><div><h2 id=\"week-title\">一周总览</h2><p></p></div>\n    <button class=\"text-action\" data-close>关闭</button></header>\n    <div class=\"week-layout\">\n      <div class=\"week-chart\">\n        <div class=\"week-axis\"><span>日期</span><div></div><span>截止</span></div>\n        <div id=\"week-rows\"></div>\n        <div class=\"week-key\"><span>日程</span><span>时段重叠</span><span>仅有开始时间</span></div>\n      </div>\n      <div class=\"week-detail\"></div>\n    </div>`;\n  document.body.append(panel);\n  const rows = panel.querySelector('#week-rows');\n  const detail = panel.querySelector('.week-detail');\n  const minutes = text => {\n    if (text === '24:00') return 1440;\n    const parts = /^(\\d{1,2}):([0-5]\\d)$/.exec(text || '');\n    if (!parts || Number(parts[1]) > 23) return null;\n    return Number(parts[1]) * 60 + Number(parts[2]);\n  };\n  function describeDay(offset) {\n    const date = station.dayAt(offset);\n    const key = v15Iso(date);\n    const events = eventsOfDate(date).map(event => {\n      const start = minutes(event.start), end = minutes(event.end);\n      return {event, start, end: start !== null && end > start ? end : null};\n    });\n    for (const x of events) {\n      x.conflict = x.end !== null && events.some(y =>\n        x !== y && y.end !== null && x.start < y.end && y.start < x.end);\n    }\n    const due = list => list.filter(x => !x.done && tdDueDate(x) === key);\n    const tasks = due(DB.todos);\n    const work = due(DB.courseItems);\n    return {date, events, tasks, work, count: tasks.length + work.length,\n      label: offset ? '周' + station.weekDays[date.getDay()] : '今天',\n      stamp: (date.getMonth()+1) + '/' + date.getDate()};\n  }\n\n  function open() {\n    const days = Array.from({length: 7}, (_, i) => describeDay(i));\n    const slots = days.flatMap(d => d.events);\n    const conflicts = days.filter(d => d.events.some(e => e.conflict)).length;\n    const deadlineCount = days.reduce((sum, day) => sum + day.count, 0);\n    panel.querySelector('header p').textContent = `${days[0].stamp} – ${days[6].stamp}　${slots.length} 项日程 · ${deadlineCount} 项截止` +\n      (conflicts ? ` · ${conflicts} 天有重叠` : '');\n    const early = slots.some(x => x.start !== null && x.start < 360);\n    const start = early ? 0 : 360;\n    const percent = time => (time - start) / (1440 - start) * 100;\n    const hours = early ? [0, 6, 12, 18, 24] : [6, 9, 12, 15, 18, 21, 24];\n    panel.querySelector('.week-axis div').innerHTML = hours.map(h => `<span>${String(h).padStart(2,'0')}</span>`).join('');\n    rows.style.setProperty('--tick', 100 / (hours.length - 1) + '%');\n    rows.innerHTML = days.map((day, index) => {\n      const blocks = day.events.filter(x => x.start !== null).map(x => {\n        const width = x.end === null ? '3px' : Math.max(.55, percent(x.end)-percent(x.start)) + '%';\n        const title = [station.timeLabel(x.event), evParts(x.event).name].join(' ');\n        return `<i class=\"${x.conflict ? 'overlap' : x.end === null ? 'point' : ''}\"\n          title=\"${esc(title)}\" style=\"left:${percent(x.start)}%;width:${width}\"></i>`;\n      }).join('');\n      return `<button data-offset=\"${index}\" aria-label=\"${day.stamp}，${day.events.length} 项日程，${day.count} 项截止\">\n        <span>${day.label}<small>${day.stamp}</small></span><span class=\"week-track\">${blocks}</span>\n        <b>${day.count || '–'}</b></button>`;\n    }).join('');\n    function select(index) {\n      const day = days[index];\n      for (const b of rows.children) b.setAttribute('aria-pressed', Number(b.dataset.offset) === index);\n      const line = (kind, id, title, info, conflict = false) =>\n        `<button data-kind=\"${kind}\" data-id=\"${esc(id)}\"><small>${esc(info)}${conflict ? '<em>时段重叠</em>' : ''}</small>\n          <span>${esc(title)}</span></button>`;\n      const events = day.events.map(({event, conflict}) => line('event', event.id, evParts(event).name || event.title,\n        [station.timeLabel(event), event.loc].filter(Boolean).join(' · '), conflict));\n      const tasks = day.tasks.map(t => line('task', t.id, t.title, '待办截止 ' + String(t.due).slice(11)));\n      const work = day.work.map(t => line('work', t.id, t.title, '作业截止 ' + String(t.due).slice(11)));\n      const content = [...events, ...tasks, ...work].join('');\n      detail.innerHTML = `<h3>${day.stamp}　${day.label}</h3>` + (content || '<p>这天没有日程或截止事项。</p>');\n      detail.scrollTop = 0;\n    }\n    rows.onclick = e => {\n      const button = e.target.closest('button');\n      if (button) select(Number(button.dataset.offset));\n    };\n    select(0);\n    panel.showModal();\n  }\n  panel.onclick = e => {\n    if (e.target === panel || e.target.closest('[data-close]')) panel.close();\n    const item = e.target.closest('[data-kind]');\n    if (!item) return;\n    panel.close();\n    const {kind, id} = item.dataset;\n    if (kind === 'event') openEvEdit(id);\n    if (kind === 'task') finder.showTask(id);\n    if (kind === 'work') finder.showAssignment(id);\n  };\n  panel.onclose = () => {\n    rows.onclick = null;\n    rows.replaceChildren();\n    detail.replaceChildren();\n  };\n  document.getElementById('week-review').onclick = open;\n})();\n\nrenderAll();\n/* ===== 转化层"]];
   const utf = new TextEncoder(), decode = new TextDecoder();
   let owner, pages, key, bucket, values, cloudBase = null, tag, active = false;
   let revision = 0, queue = Promise.resolve(), pending = 0, failure = false, generation = 0;
@@ -1277,9 +1712,20 @@ window.addEventListener('message',async event=>{
     removeItem(k){if(Object.hasOwn(values,k)){delete values[k];save();soon();}},
     key(i){return Object.keys(values)[i]||null;},get length(){return Object.keys(values).length;}
   };
+  // 在验证过的原版上按构建时确定的位置装配界面。导出时保留原文件的运行包。
+  function upgradeHome(original) {
+    let html = '', cursor = 0;
+    for (const [start, end, replacement] of homeUpdates) {
+      html += original.slice(cursor, start) + replacement;
+      cursor = end;
+    }
+    return (html + original.slice(cursor)).replace('</head>', () => $('station-style').outerHTML + '</head>');
+  }
   function mount(page) {
     if(!active||!Object.hasOwn(pages,page))return;
     currentPage=page;
+    $('search').hidden = page !== 'home';
+    $('jobs').setAttribute('aria-pressed', page === 'jobs');
     let documentText=pages[page];
     if(page==='home'&&liveRadar){
       const safe=JSON.stringify(liveRadar).replace(/</g,'\\u003c');
@@ -1287,8 +1733,15 @@ window.addEventListener('message',async event=>{
     }
     $('app').srcdoc=documentText;
   }
-  window.alanPage=mount;
-  window.alanManage=()=>{if(active&&!$('manager').open)$('manager').showModal();};
+  function flushEditors() {
+    if(active && currentPage === 'home') $('app').contentWindow.alanFlushEditors?.();
+  }
+  window.alanPage=page=>{flushEditors();mount(page);};
+  window.alanManage=()=>{
+    if(!active || $('manager').open)return;
+    flushEditors();
+    $('manager').showModal();
+  };
   async function unlock(file) {
     if(active)return;
     const pkg=JSON.parse(await file.text());
@@ -1297,6 +1750,7 @@ window.addEventListener('message',async event=>{
     const raw=un64(pkg.key);if(raw.length!==32)throw Error('密钥格式不正确。');
     key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
     bucket=await hash(raw);owner=pkg;pages=JSON.parse(pkg.runtime);
+    pages.home=upgradeHome(pages.home);
     const db={...pkg.records},growth=db.__growth;delete db.__growth;
     const bundled=pkg.storage?checkState(pkg.storage):checkState({[dbKey]:JSON.stringify(db),...(growth?{[growthKey]:JSON.stringify(growth)}:{})});
     const old=await localRead();
@@ -1311,6 +1765,15 @@ window.addEventListener('message',async event=>{
     }
     await prepareLive(raw,bundled,old);generation++;active=true;failure=false;
     window.alanStorage=memory;$('entry').hidden=true;$('session').hidden=false;
+    const requested = document.querySelector('#entry #nav .active')?.dataset.page;
+    const tab = document.querySelector('#entry .page.active .chip.on')?.dataset.tab;
+    if (requested && requested !== 'home') {
+      $('app').addEventListener('load', () => {
+        const view = $('app').contentWindow;
+        view.WB?.goto(requested);
+        if (tab && requested !== 'orgs') view.WB?.hubGoto(requested,tab);
+      }, {once:true});
+    }
     $('saveState').textContent='本机已解锁';mount('home');await save();startLive();
   }
   function downloadPackage(state=values) {
@@ -1321,12 +1784,14 @@ window.addEventListener('message',async event=>{
   }
   async function lock() {
     if(netBusy)return;
+    flushEditors();
     if(liveRun)await liveRun;
     stopLive();$('liveConflict').hidden=true;
     $('app').srcdoc='';await queue;
     if(failure)downloadPackage();
     generation++;active=false;values=pages=owner=key=bucket=null;window.alanStorage=null;cloudBase=null;revision=0;
     $('token').value='';$('file').value='';$('notice').textContent='';$('manager').close();$('session').hidden=true;$('entry').hidden=false;
+    guestPage('home');
   }
   async function api(url,token,options={}) {
     const response=await fetch(url,{...options,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error',
@@ -1448,6 +1913,9 @@ window.addEventListener('message',async event=>{
   }
   function editing(){
     let d=$('app').contentDocument;
+    if(d?.defaultView?.alanEditsPending?.())return true;
+    if(d?.querySelector('dialog[open], .modal-mask.open'))return true;
+    if(d && Array.from(d.querySelectorAll('.add-form.open')).some(form=>form.getClientRects().length))return true;
     for(let depth=0;d&&depth<3;depth++){
       const el=d.activeElement;
       if(el?.matches('input:not([type=checkbox]):not([type=button]),textarea,[contenteditable=true]'))return true;
@@ -1502,14 +1970,14 @@ window.addEventListener('message',async event=>{
     if(epoch!==liveEpoch||!active)return;
     if(status.radar && status.radar!==radarSha && !editing()){
       const radar=await openEnvelope(await (await bridge('radar')).json());
-      if(epoch!==liveEpoch||!active)return;
+      if(epoch!==liveEpoch||!active||editing())return;
       if(!Array.isArray(radar.items)||!radar.generatedAt)throw Error('岗位数据格式不正确');
       liveRadar=radar;radarSha=status.radar;remount();
     }
     for(const id of status.events){
       if(seenEvents.has(id)||!/^([a-f0-9]{64})$/.test(id)||editing())continue;
       const event=await openEnvelope(await (await bridge('events/'+id)).json());
-      if(epoch!==liveEpoch||!active)return;
+      if(epoch!==liveEpoch||!active||editing())return;
       try{await patch({text:async()=>JSON.stringify(event)},true);seenEvents.add(id);}
       catch(e){lockedEvent=e.message;seenEvents.add(id);}
     }
@@ -1554,10 +2022,25 @@ window.addEventListener('message',async event=>{
   window.addEventListener('focus',pollLive);
 
     const guestNav=Array.from(document.querySelectorAll('#nav [data-page]'));
+  document.documentElement.style.setProperty('--station-art', getComputedStyle(document.body,'::before').backgroundImage);
+  const ticket = document.querySelector('.guest-ticket');
+  ticket.addEventListener('dragover', event => {
+    event.preventDefault();
+    ticket.classList.add('dragging');
+  });
+  ticket.addEventListener('dragleave', event => {
+    if (!ticket.contains(event.relatedTarget)) ticket.classList.remove('dragging');
+  });
+  ticket.addEventListener('drop', event => {
+    event.preventDefault();
+    ticket.classList.remove('dragging');
+    openFile(event.dataTransfer.files[0]);
+  });
   function guestPage(name,tab){
     const panel=$('guest-'+name);if(!panel)return;
     document.querySelectorAll('#entry .page').forEach(el=>el.classList.toggle('active',el===panel));
     guestNav.forEach(b=>{b.classList.toggle('active',b.dataset.page===name);b.setAttribute('aria-current',b.dataset.page===name?'page':'false');});
+    window.scrollTo(0,0);
     const tabs=[...panel.querySelectorAll('[data-tab]')], selected=tabs.find(b=>b.dataset.tab===tab)||tabs[0];
     if(selected){tabs.forEach(b=>b.classList.toggle('on',selected===b));panel.querySelector('.panel-title').textContent=selected.textContent;}
   }
@@ -1575,8 +2058,41 @@ window.addEventListener('message',async event=>{
   });
 
   $('unlock').onclick=()=>$('file').click();
-  $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{await unlock(f);$('err').textContent='';}catch(e){$('err').textContent=e.message;$('file').value='';}};
-  $('home').onclick=()=>mount('home');$('jobs').onclick=()=>mount('jobs');$('manage').onclick=window.alanManage;$('lock').onclick=lock;
+  let opening = false;
+  async function openFile(file) {
+    if (!file || opening || active) return;
+    opening = true;
+    $('err').textContent = '正在核对文件…';
+    try {
+      await unlock(file);
+      $('err').textContent = '';
+    } catch (error) {
+      $('err').textContent = error instanceof SyntaxError ? '文件格式无效，请选择你的 .alan 工作台文件。' : error.message;
+      $('file').value = '';
+    } finally {
+      opening = false;
+    }
+  }
+  $('file').onchange=()=>openFile($('file').files[0]);
+  $('home').onclick=()=>{
+    if (currentPage !== 'home') return mount('home');
+    const view = $('app').contentWindow;
+    view.document.querySelector('dialog[open]')?.close();
+    if (view.document.body.classList.contains('note-focused')) view.toggleZen(false);
+    view.WB?.goto('home');
+  };
+  $('search').onclick=()=>$('app').contentWindow.alanFind?.();
+  $('search').querySelector('kbd').textContent=/Mac|iPad|iPhone/.test(navigator.platform)?'⌘ K':'Ctrl K';
+  document.addEventListener('keydown', event => {
+    if (!active || currentPage !== 'home' || $('manager').open || event.isComposing) return;
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      $('search').click();
+    }
+  });
+  $('jobs').onclick=()=>{if(currentPage !== 'jobs')window.alanPage('jobs');};
+  $('manage').onclick=window.alanManage;
+  $('lock').onclick=lock;
   $('close').onclick=()=>$('manager').close();$('portable').onclick=()=>downloadPackage();$('push').onclick=()=>remote('push');$('pull').onclick=()=>remote('pull');
   $('patch').onclick=()=>$('patchFile').click();$('patchFile').onchange=async()=>{try{if($('patchFile').files[0])await patch($('patchFile').files[0]);}catch(e){$('notice').textContent=e.message;}finally{$('patchFile').value='';}};
   window.addEventListener('beforeunload',e=>{if(pending||failure||netBusy){e.preventDefault();e.returnValue='';}});
